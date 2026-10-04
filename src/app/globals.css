@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+/*
+ * Solo tema claro, a propósito: el panel se usa desde el móvil en un taller
+ * con poca luz y tiene que leerse igual sea cual sea el tema del sistema.
+ * No añadir prefers-color-scheme: dark.
+ */
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+
+  --color-brand-primary: #dc2626;
+  --color-brand-primary-hover: #b91c1c;
+  --color-brand-primary-subtle: #fef2f2;
+  --color-admin-surface: #ffffff;
+  --color-admin-canvas: #f8f9fb;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  --color-brand-primary: var(--color-brand-primary);
+  --color-brand-primary-hover: var(--color-brand-primary-hover);
+  --color-brand-primary-subtle: var(--color-brand-primary-subtle);
+  --color-admin-surface: var(--color-admin-surface);
+  --color-admin-canvas: var(--color-admin-canvas);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+input,
+textarea,
+select {
+  color: var(--foreground);
+}
