@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  comprobar:
+    name: Lint, tests y build
+    runs-on: ubuntu-latest
+
+    # Valores de ejemplo: el build no se conecta a Supabase, solo necesita
+    # que las variables existan.
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: https://ejemplo.supabase.co
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_ejemplo
+      SUPABASE_SECRET_KEY: sb_secret_ejemplo
+      NEXT_TELEMETRY_DISABLED: 1
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Tests
+        run: npm test
+
+      # next build también comprueba los tipos de todo el proyecto.
+      - name: Build y tipos
+        run: npm run build
