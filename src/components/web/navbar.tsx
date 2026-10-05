@@ -51,12 +51,12 @@ export function Navbar({ rol }: { rol: Rol }) {
     rol ? (
       <Link href={rutaInicio(rol)} onClick={cerrarMenu} className={`${CLASES_CTA} ${clasesExtra}`}>
         <User className="h-4 w-4" />
-        Estado de tu reparación
+        Acceso servicios técnicos
       </Link>
     ) : (
       <button type="button" onClick={abrirLogin} className={`${CLASES_CTA} ${clasesExtra}`}>
         <User className="h-4 w-4" />
-        Estado de tu reparación
+        Acceso servicios técnicos
       </button>
     );
 

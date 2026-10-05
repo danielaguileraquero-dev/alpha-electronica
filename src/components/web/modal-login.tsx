@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { X } from "lucide-react";
 import { CLASES_ALERTA_ERROR } from "@/components/ui/estilos-formulario";
+import { ENLACES_CONTACTO } from "@/config/negocio";
 import { FormularioLogin } from "./formulario-login";
 
 type ModalLoginProps = {
@@ -73,12 +74,25 @@ export function ModalLogin({
         <div className="flex flex-col gap-6">
           <div>
             <h2 id="modal-login-titulo" className="text-xl font-semibold text-slate-900">
-              Estado de tu reparación
+              Acceso servicios técnicos
             </h2>
             <p className="mt-2 text-sm text-slate-600">
-              Si eres un servicio técnico, accede con el usuario que te ha
-              proporcionado Alpha Electrónica para consultar tus reparaciones,
-              ver presupuestos pendientes y responder a ellos.
+              Este acceso es solo para los servicios técnicos que trabajan con
+              Alpha Electrónica. Entra con el usuario que te hemos
+              proporcionado para consultar tus reparaciones, ver presupuestos
+              pendientes y responder a ellos.
+            </p>
+            <p className="mt-2 text-sm text-slate-600">
+              ¿Eres particular? Pregúntanos por tu reparación por{" "}
+              <a
+                href={ENLACES_CONTACTO.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-brand-primary underline underline-offset-2 hover:text-brand-primary-hover"
+              >
+                WhatsApp
+              </a>
+              .
             </p>
           </div>
 
