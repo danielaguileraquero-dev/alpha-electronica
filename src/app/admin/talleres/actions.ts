@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { AuthError, requerirAdmin } from "@/lib/auth/helpers";
 import { esEmailDuplicado } from "@/lib/auth/traducir-error";
+import { generarPassword } from "@/lib/generar-password";
 import { registrarError } from "@/lib/registrar-error";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
@@ -212,4 +213,88 @@ export async function alternarActivoTaller(
 
   revalidarTaller(tallerId);
   return { error: null };
+}
+
+// --- Accesos ---------------------------------------------------------------
+
+export type EstadoPassword = { error: string | null; password: string | null };
+
+// Crea el acceso de un servicio técnico que no lo tiene, con el email de su
+// ficha.
+export async function crearAcceso(tallerId: string): Promise<EstadoPassword> {
+  try {
+    await requerirAdmin();
+  } catch (e) {
+    return { error: mensajeAuth(e), password: null };
+  }
+
+  const admin = createAdminClient();
+  const { data: taller } = await admin
+    .from("talleres")
+    .select("email")
+    .eq("id", tallerId)
+    .single();
+
+  if (!taller?.email) {
+    return { error: "Añade un email en la ficha antes de crear el acceso.", password: null };
+  }
+
+  const acceso = await crearAccesoTaller(tallerId, taller.email);
+
+  if (!acceso.ok) {
+    return { error: acceso.error, password: null };
+  }
+
+  revalidarTaller(tallerId);
+  return { error: null, password: acceso.password };
+}
+
+// Genera una contraseña nueva para el acceso de un servicio técnico. Solo
+// para perfiles 'cliente': nunca sirve para cambiar la de un admin.
+export async function resetearPassword(perfilId: string): Promise<EstadoPassword> {
+  try {
+    await requerirAdmin();
+  } catch (e) {
+    return { error: mensajeAuth(e), password: null };
+  }
+
+  const admin = createAdminClient();
+
+  const { data: perfil } = await admin
+    .from("perfiles")
+    .select("rol, taller_id")
+    .eq("id", perfilId)
+    .maybeSingle();
+
+  if (!perfil || perfil.rol !== "cliente") {
+    return {
+      error: "Solo se puede resetear la contraseña de un servicio técnico.",
+      password: null,
+    };
+  }
+
+  const password = generarPassword();
+
+  const { error } = await admin.auth.admin.updateUserById(perfilId, { password });
+
+  if (error) {
+    registrarError("talleres.resetearPassword.auth", error, { perfilId });
+    return { error: "No se pudo resetear la contraseña.", password: null };
+  }
+
+  // La misma contraseña que se acaba de fijar en Auth, para que nunca quede
+  // guardada una distinta.
+  const { error: errorCredencial } = await admin.from("credenciales").upsert({
+    perfil_id: perfilId,
+    password,
+    actualizado_en: new Date().toISOString(),
+  });
+
+  if (errorCredencial) {
+    registrarError("talleres.resetearPassword.credencial", errorCredencial, { perfilId });
+    return { error: "No se pudo guardar la contraseña.", password: null };
+  }
+
+  if (perfil.taller_id) revalidarTaller(perfil.taller_id);
+  return { error: null, password };
 }
