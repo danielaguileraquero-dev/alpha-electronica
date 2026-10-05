@@ -1,0 +1,48 @@
+"use client";
+
+import { useState } from "react";
+import { Menu } from "lucide-react";
+import { BarraLateral } from "./barra-lateral";
+
+// Estructura del panel: barra lateral fija en escritorio y desplegable en el
+// móvil, y el contenido con su propio scroll.
+export function MarcoPanel({ children }: { children: React.ReactNode }) {
+  const [menuAbierto, setMenuAbierto] = useState(false);
+
+  return (
+    <div className="flex h-screen overflow-hidden bg-admin-canvas">
+      {menuAbierto && (
+        <div
+          className="fixed inset-0 z-30 bg-slate-900/30 lg:hidden"
+          onClick={() => setMenuAbierto(false)}
+          aria-hidden="true"
+        />
+      )}
+
+      <aside
+        className={`fixed inset-y-0 left-0 z-40 w-47.5 shrink-0 transform border-r border-slate-100 shadow-lg transition-transform duration-200 ease-in-out lg:static lg:z-auto lg:translate-x-0 lg:shadow-none ${
+          menuAbierto ? "translate-x-0" : "-translate-x-full"
+        }`}
+      >
+        <BarraLateral onNavegar={() => setMenuAbierto(false)} />
+      </aside>
+
+      <div className="flex flex-1 flex-col overflow-hidden">
+        <div className="flex items-center border-b border-slate-100 bg-admin-surface px-4 py-3 lg:hidden">
+          <button
+            type="button"
+            onClick={() => setMenuAbierto(true)}
+            aria-label="Abrir menú"
+            className="text-slate-600 hover:text-slate-900"
+          >
+            <Menu className="h-5 w-5" />
+          </button>
+        </div>
+
+        <main className="flex-1 overflow-y-auto px-4 py-6 md:px-8">
+          <div className="mx-auto max-w-[1400px]">{children}</div>
+        </main>
+      </div>
+    </div>
+  );
+}
