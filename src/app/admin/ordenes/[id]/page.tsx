@@ -10,6 +10,7 @@ import { FormularioNotaInterna } from "./_components/formulario-nota-interna";
 import { GarantiaOrden, type OrdenAnterior } from "./_components/garantia-orden";
 import { HistorialOrden } from "./_components/historial-orden";
 import { PanelPrecintos } from "./_components/panel-precintos";
+import { PanelPresupuesto } from "./_components/panel-presupuesto";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -107,6 +108,8 @@ export default async function OrdenPage({ params, searchParams }: Props) {
             <h2 className="mb-3 text-sm font-semibold text-slate-900">Datos del aparato</h2>
             <FormularioAparato orden={orden} />
           </div>
+
+          <PanelPresupuesto ordenId={id} />
         </div>
 
         <div className="flex flex-col gap-4">
