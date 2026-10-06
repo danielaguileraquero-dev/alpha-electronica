@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { InsigniaEstadoOrden } from "@/components/ordenes/insignia-estado";
+import { esReabrible } from "@/lib/ordenes/estados";
 import { createClient } from "@/lib/supabase/server";
 import { primero, type ParametrosBusqueda } from "@/lib/url";
+import { BotonReabrirOrden } from "./_components/boton-reabrir-orden";
 import { FormularioAparato } from "./_components/formulario-aparato";
 import { FormularioEstado } from "./_components/formulario-estado";
 import { FormularioNotaInterna } from "./_components/formulario-nota-interna";
@@ -116,6 +118,11 @@ export default async function OrdenPage({ params, searchParams }: Props) {
           <div className="rounded-lg border border-slate-200 bg-white p-4">
             <h2 className="mb-3 text-sm font-semibold text-slate-900">Estado</h2>
             <FormularioEstado ordenId={id} estadoActual={orden.estado} />
+            {esReabrible(orden.estado) && (
+              <div className="mt-3">
+                <BotonReabrirOrden ordenId={id} />
+              </div>
+            )}
             <HistorialOrden eventos={historial} />
           </div>
 

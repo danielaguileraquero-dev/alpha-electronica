@@ -6,6 +6,7 @@ import { AuthError, requerirAdmin } from "@/lib/auth/helpers";
 import { hoyEnCanarias } from "@/lib/formato";
 import { esEstadoOrden, type EstadoOrden } from "@/lib/ordenes/estados";
 import { registrarError } from "@/lib/registrar-error";
+import { mensajeErrorRpc } from "@/lib/supabase/errores";
 import { createClient } from "@/lib/supabase/server";
 import {
   fechaOpcional,
@@ -298,4 +299,43 @@ export async function guardarNotaInterna(
 
   revalidatePath(`/admin/ordenes/${ordenId}`);
   return { error: null, guardadoEn: Date.now() };
+}
+
+// --- Reabrir orden ---------------------------------------------------------
+// Para un aparato que se quedó parado sin entregarse ni destruirse
+// (rechazado, sin reparación o devolución). La RPC hace todo en una sola
+// transacción: vuelve a "entrada" con fecha de hoy, guarda el motivo en el
+// historial y, si el último presupuesto se rechazó, lo copia a una versión
+// nueva en borrador. Las reglas de qué se puede reabrir viven en la base de
+// datos, no solo en la interfaz.
+
+export async function reabrirOrden(
+  ordenId: string,
+  motivo: string,
+): Promise<{ error: string | null }> {
+  try {
+    await requerirAdmin();
+  } catch (e) {
+    return { error: mensajeAuth(e) };
+  }
+
+  const motivoLimpio = typeof motivo === "string" ? motivo.trim() : "";
+  if (!motivoLimpio) {
+    return { error: "El motivo es obligatorio." };
+  }
+
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("reabrir_orden", {
+    p_orden_id: ordenId,
+    p_motivo: motivoLimpio,
+  });
+
+  if (error) {
+    return {
+      error: mensajeErrorRpc("ordenes.reabrir", error, "No se pudo reabrir la orden.", { ordenId }),
+    };
+  }
+
+  revalidarOrden(ordenId);
+  return { error: null };
 }
