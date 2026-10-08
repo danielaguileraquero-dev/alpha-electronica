@@ -1,7 +1,7 @@
 import { InsigniaEstadoPresupuesto } from "@/components/ordenes/insignia-estado";
+import { ListaLineasPresupuesto } from "@/components/ordenes/lista-lineas-presupuesto";
 import { BotonAccionConfirmada } from "@/components/ui/boton-accion-confirmada";
 import { formatearEuros, formatearFechaHora, haceTiempo } from "@/lib/formato";
-import { ordenarLineas } from "@/lib/ordenes/presupuesto";
 import { createClient } from "@/lib/supabase/server";
 import type { Database } from "@/types/database.types";
 import { crearPresupuesto, retirarPresupuesto } from "../presupuesto-actions";
@@ -69,17 +69,7 @@ function VistaPendiente({ presupuesto, ordenId }: { presupuesto: Presupuesto; or
         )}
       </div>
 
-      <ul className="flex flex-col gap-1 text-sm">
-        {ordenarLineas(presupuesto.presupuesto_lineas).map((l) => (
-          <li key={l.id} className="flex items-center justify-between gap-2">
-            <span className="text-slate-900">
-              {l.concepto}
-              {l.grupo && <span className="ml-1 text-xs text-slate-500">({l.grupo})</span>}
-            </span>
-            <span className="text-slate-900">{formatearEuros(l.importe)}</span>
-          </li>
-        ))}
-      </ul>
+      <ListaLineasPresupuesto lineas={presupuesto.presupuesto_lineas} respondido={false} />
 
       <BotonAccionConfirmada
         etiqueta="Retirar"
@@ -105,22 +95,7 @@ function VistaRespondido({ presupuesto, ordenId }: { presupuesto: Presupuesto; o
         )}
       </div>
 
-      <ul className="flex flex-col gap-1 text-sm">
-        {ordenarLineas(presupuesto.presupuesto_lineas).map((l) => (
-          <li
-            key={l.id}
-            className={`flex items-center justify-between gap-2 ${
-              l.seleccionada ? "text-slate-900" : "text-slate-500 line-through"
-            }`}
-          >
-            <span>
-              {l.concepto}
-              {l.grupo && <span className="ml-1 text-xs">({l.grupo})</span>}
-            </span>
-            <span>{formatearEuros(l.importe)}</span>
-          </li>
-        ))}
-      </ul>
+      <ListaLineasPresupuesto lineas={presupuesto.presupuesto_lineas} respondido />
 
       <p className="text-sm font-semibold text-slate-900">
         Total {presupuesto.estado === "aceptado" ? "aceptado" : "de la respuesta"}:{" "}

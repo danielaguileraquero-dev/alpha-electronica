@@ -119,3 +119,48 @@ export function aLineasRpc(lineas: readonly LineaParaGuardar[]) {
     grupo: l.tipo === "alternativa" ? l.grupo : null,
   }));
 }
+
+// --- Respuesta del servicio técnico ----------------------------------------
+
+type LineaClasificable = { id: string; importe: number; grupo: string | null; obligatoria: boolean };
+
+// Separa las líneas de un presupuesto enviado tal como se le presentan al
+// servicio técnico: incluidas, grupos de alternativas y opcionales.
+export function clasificarLineas<T extends LineaClasificable>(lineas: readonly T[]) {
+  const obligatorias = lineas.filter((l) => l.obligatoria);
+  const opcionales = lineas.filter((l) => !l.obligatoria && !l.grupo);
+
+  const porGrupo = new Map<string, T[]>();
+  for (const linea of lineas) {
+    if (linea.obligatoria || !linea.grupo) continue;
+    porGrupo.set(linea.grupo, [...(porGrupo.get(linea.grupo) ?? []), linea]);
+  }
+  const grupos = [...porGrupo].map(([nombre, ls]) => ({ nombre, lineas: ls }));
+
+  return { obligatorias, opcionales, grupos };
+}
+
+// De cada grupo se preselecciona la opción más barata.
+export function seleccionInicialGrupos(
+  grupos: readonly { nombre: string; lineas: readonly LineaClasificable[] }[],
+): Record<string, string> {
+  return Object.fromEntries(
+    grupos.map((g) => [g.nombre, [...g.lineas].sort((a, b) => a.importe - b.importe)[0].id]),
+  );
+}
+
+// Primer grupo que no tiene exactamente una opción elegida, o null si todos
+// están bien. Solo se exige al aceptar: al rechazar no se elige nada.
+export function grupoSinEleccionUnica(
+  lineas: readonly { id: string; grupo: string | null }[],
+  idsSeleccionados: readonly string[],
+): string | null {
+  const elegidos = new Set(idsSeleccionados);
+  const grupos = new Set(lineas.map((l) => l.grupo).filter((g): g is string => Boolean(g)));
+
+  for (const grupo of grupos) {
+    const elegidasDelGrupo = lineas.filter((l) => l.grupo === grupo && elegidos.has(l.id));
+    if (elegidasDelGrupo.length !== 1) return grupo;
+  }
+  return null;
+}

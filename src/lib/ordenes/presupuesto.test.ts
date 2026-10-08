@@ -2,9 +2,12 @@ import { describe, expect, it } from "vitest";
 import {
   aLineasRpc,
   calcularTotales,
+  clasificarLineas,
+  grupoSinEleccionUnica,
   lineaDesdeBd,
   lineasParaGuardar,
   ordenarLineas,
+  seleccionInicialGrupos,
   tipoDeLinea,
   type LineaEditable,
 } from "./presupuesto";
@@ -111,5 +114,33 @@ describe("aLineasRpc", () => {
       { concepto: "B", importe: 2, obligatoria: false, grupo: "g" },
       { concepto: "C", importe: 3, obligatoria: false, grupo: null },
     ]);
+  });
+});
+
+describe("respuesta del servicio técnico", () => {
+  const lineas = [
+    { id: "base", importe: 20, grupo: null, obligatoria: true },
+    { id: "bat-cara", importe: 60, grupo: "batería", obligatoria: false },
+    { id: "bat-barata", importe: 35, grupo: "batería", obligatoria: false },
+    { id: "funda", importe: 10, grupo: null, obligatoria: false },
+  ];
+
+  it("clasifica en incluidas, grupos y opcionales", () => {
+    const { obligatorias, grupos, opcionales } = clasificarLineas(lineas);
+    expect(obligatorias.map((l) => l.id)).toEqual(["base"]);
+    expect(opcionales.map((l) => l.id)).toEqual(["funda"]);
+    expect(grupos).toEqual([{ nombre: "batería", lineas: [lineas[1], lineas[2]] }]);
+  });
+
+  it("preselecciona la opción más barata de cada grupo", () => {
+    expect(seleccionInicialGrupos(clasificarLineas(lineas).grupos)).toEqual({
+      batería: "bat-barata",
+    });
+  });
+
+  it("exige exactamente una opción por grupo", () => {
+    expect(grupoSinEleccionUnica(lineas, ["bat-barata"])).toBeNull();
+    expect(grupoSinEleccionUnica(lineas, [])).toBe("batería");
+    expect(grupoSinEleccionUnica(lineas, ["bat-barata", "bat-cara"])).toBe("batería");
   });
 });
