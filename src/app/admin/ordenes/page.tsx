@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Plus, X } from "lucide-react";
 import { ESTADOS_ORDEN, esEstadoOrden, type EstadoOrden } from "@/lib/ordenes/estados";
-import { hrefSinEstado, parsearDuplicados } from "@/lib/ordenes/listado";
-import { escaparFiltroPostgrest } from "@/lib/postgrest";
+import { condicionesBusqueda, hrefSinEstado, parsearDuplicados } from "@/lib/ordenes/listado";
 import { createClient } from "@/lib/supabase/server";
 import { listaDeParametro, primero, type ParametrosBusqueda } from "@/lib/url";
 import { AvisoOrdenCreada } from "./_components/aviso-orden-creada";
@@ -63,20 +62,13 @@ export default async function OrdenesPage({
   // El buscador mira descripción, nº de serie, referencia, nº de orden y
   // códigos de precinto.
   if (q) {
-    const qEscapado = escaparFiltroPostgrest(q);
-
     const { data: precintos } = await supabase
       .from("precintos")
       .select("orden_id")
       .ilike("codigo", `%${q}%`);
     const idsConPrecinto = precintos?.map((p) => p.orden_id) ?? [];
 
-    const condiciones = [
-      `descripcion.ilike.%${qEscapado}%`,
-      `num_serie.ilike.%${qEscapado}%`,
-      `ref_cliente.ilike.%${qEscapado}%`,
-    ];
-    if (/^\d+$/.test(q)) condiciones.push(`numero.eq.${q}`);
+    const condiciones = condicionesBusqueda(q);
     if (idsConPrecinto.length) condiciones.push(`id.in.(${idsConPrecinto.join(",")})`);
 
     query = query.or(condiciones.join(","));

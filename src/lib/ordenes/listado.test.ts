@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { codificarDuplicados, hrefSinEstado, mismoConjunto, parsearDuplicados } from "./listado";
+import {
+  codificarDuplicados,
+  condicionesBusqueda,
+  hrefSinEstado,
+  mismoConjunto,
+  parsearDuplicados,
+} from "./listado";
 
 describe("mismoConjunto", () => {
   it("compara sin tener en cuenta el orden", () => {
@@ -38,5 +44,23 @@ describe("duplicados", () => {
 
   it("ignora trozos mal formados", () => {
     expect(parsearDuplicados(";a1:12;;sinnumero")).toEqual([{ id: "a1", numero: "12" }]);
+  });
+});
+
+describe("condicionesBusqueda", () => {
+  it("busca en descripción, nº de serie y referencia", () => {
+    expect(condicionesBusqueda("pantalla")).toEqual([
+      "descripcion.ilike.%pantalla%",
+      "num_serie.ilike.%pantalla%",
+      "ref_cliente.ilike.%pantalla%",
+    ]);
+  });
+
+  it("añade el nº de orden si el texto es un número", () => {
+    expect(condicionesBusqueda("125")).toContain("numero.eq.125");
+  });
+
+  it("escapa comas y paréntesis para no romper el filtro", () => {
+    expect(condicionesBusqueda("a,b")[0]).toBe("descripcion.ilike.%a\\,b%");
   });
 });

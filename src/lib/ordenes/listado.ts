@@ -1,4 +1,5 @@
-// Lógica pura del listado de órdenes del panel.
+// Lógica pura de los listados de órdenes (panel y portal).
+import { escaparFiltroPostgrest } from "@/lib/postgrest";
 
 export type OrdenEnlazada = { id: string; numero: string };
 
@@ -37,4 +38,17 @@ export function parsearDuplicados(valor: string): OrdenEnlazada[] {
       return { id, numero };
     })
     .filter((o) => o.id && o.numero);
+}
+
+// Condiciones del buscador para `.or()`: descripción, nº de serie y
+// referencia del cliente; si el texto es un número, también el nº de orden.
+export function condicionesBusqueda(q: string): string[] {
+  const escapado = escaparFiltroPostgrest(q);
+  const condiciones = [
+    `descripcion.ilike.%${escapado}%`,
+    `num_serie.ilike.%${escapado}%`,
+    `ref_cliente.ilike.%${escapado}%`,
+  ];
+  if (/^\d+$/.test(q)) condiciones.push(`numero.eq.${q}`);
+  return condiciones;
 }
