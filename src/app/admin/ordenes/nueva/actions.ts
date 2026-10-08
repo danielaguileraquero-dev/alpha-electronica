@@ -55,7 +55,7 @@ export async function buscarOrdenesPorNumSerie(
     .from("ordenes")
     .select("id, numero")
     .eq("num_serie", valor)
-    .order("fecha_entrada", { ascending: false })
+    .order("fecha_entrada", { ascending: false, nullsFirst: false })
     .limit(5);
 
   if (typeof excluirId === "string" && excluirId) consulta = consulta.neq("id", excluirId);

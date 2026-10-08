@@ -53,7 +53,7 @@ export default async function OrdenPage({ params, searchParams }: Props) {
         .from("orden_eventos")
         .select("id, estado, nota, creado_en, creado_por")
         .eq("orden_id", id)
-        .order("creado_en", { ascending: false }),
+        .order("creado_en", { ascending: false, nullsFirst: false }),
       // Consulta aparte y solo en el panel: la nota interna nunca va en un
       // join sobre `ordenes`.
       supabase.from("ordenes_notas").select("nota").eq("orden_id", id).maybeSingle(),
@@ -63,7 +63,7 @@ export default async function OrdenPage({ params, searchParams }: Props) {
             .select("id, numero, fecha_salida, reparacion, monto_final, precintos(codigo)")
             .eq("num_serie", orden.num_serie)
             .neq("id", id)
-            .order("fecha_entrada", { ascending: false })
+            .order("fecha_entrada", { ascending: false, nullsFirst: false })
         : Promise.resolve({ data: [] as OrdenAnterior[] }),
     ]);
 

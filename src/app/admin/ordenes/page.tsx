@@ -52,7 +52,9 @@ export default async function OrdenesPage({
       "id, numero, ref_cliente, descripcion, num_serie, estado, fecha_entrada, fecha_salida, monto_final, talleres(nombre)",
       { count: "exact" },
     )
-    .order("fecha_entrada", { ascending: false })
+    // Las pocas órdenes del histórico sin fecha van al final, no arriba
+    // (Postgres pone primero los nulos al ordenar de forma descendente).
+    .order("fecha_entrada", { ascending: false, nullsFirst: false })
     .order("numero", { ascending: false });
 
   if (estadosSeleccionados.length) query = query.in("estado", estadosSeleccionados);
