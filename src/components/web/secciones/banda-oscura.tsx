@@ -18,7 +18,7 @@ export function BandaOscura({
   /** Antetítulo opcional sobre el título. */
   etiqueta?: string;
   titulo: string;
-  texto: string;
+  texto: ReactNode;
   acciones: ReactNode;
   id?: string;
   /** Márgenes y relleno vertical de la sección. */
