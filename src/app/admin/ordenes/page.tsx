@@ -1,15 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Plus, X } from "lucide-react";
-import { ESTADOS_ORDEN, esEstadoOrden, type EstadoOrden } from "@/lib/ordenes/estados";
-import { condicionesBusqueda, hrefSinEstado, parsearDuplicados } from "@/lib/ordenes/listado";
+import { Download, Plus, X } from "lucide-react";
+import { ESTADOS_ORDEN, type EstadoOrden } from "@/lib/ordenes/estados";
+import {
+  hrefSinEstado,
+  leerFiltros,
+  parametrosDeFiltros,
+  parsearDuplicados,
+} from "@/lib/ordenes/listado";
 import { createClient } from "@/lib/supabase/server";
-import { listaDeParametro, primero, type ParametrosBusqueda } from "@/lib/url";
+import { primero, type ParametrosBusqueda } from "@/lib/url";
 import { AvisoOrdenCreada } from "./_components/aviso-orden-creada";
 import { FiltrosOrdenes } from "./_components/filtros-ordenes";
 import { GRUPOS_INDICADORES, IndicadoresOrdenes } from "./_components/indicadores-ordenes";
 import { PaginacionOrdenes } from "./_components/paginacion-ordenes";
 import { TablaOrdenes } from "./_components/tabla-ordenes";
+import { filtroBusquedaOrdenes } from "./busqueda";
 
 export const metadata: Metadata = { title: "Órdenes" };
 
@@ -22,9 +28,8 @@ export default async function OrdenesPage({
 }) {
   const sp = await searchParams;
 
-  const estadosSeleccionados = listaDeParametro(sp.estado).filter(esEstadoOrden);
-  const tallerId = primero(sp.taller);
-  const q = primero(sp.q).trim();
+  const filtros = leerFiltros(sp);
+  const { estados: estadosSeleccionados, tallerId, q } = filtros;
   const pagina = Math.max(1, Number(primero(sp.page)) || 1);
 
   const supabase = await createClient();
@@ -59,20 +64,7 @@ export default async function OrdenesPage({
   if (estadosSeleccionados.length) query = query.in("estado", estadosSeleccionados);
   if (tallerId) query = query.eq("taller_id", tallerId);
 
-  // El buscador mira descripción, nº de serie, referencia, nº de orden y
-  // códigos de precinto.
-  if (q) {
-    const { data: precintos } = await supabase
-      .from("precintos")
-      .select("orden_id")
-      .ilike("codigo", `%${q}%`);
-    const idsConPrecinto = precintos?.map((p) => p.orden_id) ?? [];
-
-    const condiciones = condicionesBusqueda(q);
-    if (idsConPrecinto.length) condiciones.push(`id.in.(${idsConPrecinto.join(",")})`);
-
-    query = query.or(condiciones.join(","));
-  }
+  if (q) query = query.or(await filtroBusquedaOrdenes(supabase, q));
 
   const desde = (pagina - 1) * POR_PAGINA;
   const hasta = desde + POR_PAGINA - 1;
@@ -81,11 +73,10 @@ export default async function OrdenesPage({
   const totalPaginas = Math.max(1, Math.ceil(total / POR_PAGINA));
   const hayFiltros = estadosSeleccionados.length > 0 || Boolean(tallerId) || Boolean(q);
 
-  const baseParams: Record<string, string> = {};
-  if (estadosSeleccionados.length) baseParams.estado = estadosSeleccionados.join(",");
-  if (tallerId) baseParams.taller = tallerId;
-  if (q) baseParams.q = q;
+  const parametrosFiltros = parametrosDeFiltros(filtros);
+  const baseParams: Record<string, string> = { ...parametrosFiltros };
   if (pagina > 1) baseParams.page = String(pagina);
+  const queryExportar = new URLSearchParams(parametrosFiltros).toString();
 
   // La ficha recibe los filtros para que "Volver al listado" los conserve.
   const volverQuery = new URLSearchParams(baseParams).toString();
@@ -101,13 +92,23 @@ export default async function OrdenesPage({
             Gestiona todas las reparaciones y consulta su estado
           </p>
         </div>
-        <Link
-          href="/admin/ordenes/nueva"
-          className="inline-flex items-center gap-2 rounded-md bg-brand-primary px-3 py-2 text-sm font-medium text-white hover:bg-brand-primary-hover"
-        >
-          <Plus className="h-4 w-4" />
-          Nueva orden
-        </Link>
+        <div className="flex flex-wrap gap-2">
+          {/* Enlace normal (no <Link>): es una descarga, no una página. */}
+          <a
+            href={`/admin/ordenes/exportar${queryExportar ? `?${queryExportar}` : ""}`}
+            className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+          >
+            <Download className="h-4 w-4" />
+            Exportar CSV
+          </a>
+          <Link
+            href="/admin/ordenes/nueva"
+            className="inline-flex items-center gap-2 rounded-md bg-brand-primary px-3 py-2 text-sm font-medium text-white hover:bg-brand-primary-hover"
+          >
+            <Plus className="h-4 w-4" />
+            Nueva orden
+          </Link>
+        </div>
       </div>
 
       <AvisoOrdenCreada

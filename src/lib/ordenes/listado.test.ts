@@ -3,7 +3,9 @@ import {
   codificarDuplicados,
   condicionesBusqueda,
   hrefSinEstado,
+  leerFiltros,
   mismoConjunto,
+  parametrosDeFiltros,
   parsearDuplicados,
 } from "./listado";
 
@@ -62,5 +64,28 @@ describe("condicionesBusqueda", () => {
 
   it("escapa comas y paréntesis para no romper el filtro", () => {
     expect(condicionesBusqueda("a,b")[0]).toBe("descripcion.ilike.%a\\,b%");
+  });
+});
+
+describe("leerFiltros", () => {
+  it("lee estados válidos, servicio técnico y búsqueda", () => {
+    expect(leerFiltros({ estado: "entrada,inventado,terminado", taller: "t1", q: "  hp " })).toEqual({
+      estados: ["entrada", "terminado"],
+      tallerId: "t1",
+      q: "hp",
+    });
+  });
+
+  it("sin parámetros no filtra nada", () => {
+    expect(leerFiltros({})).toEqual({ estados: [], tallerId: "", q: "" });
+  });
+});
+
+describe("parametrosDeFiltros", () => {
+  it("solo incluye los filtros activos", () => {
+    expect(parametrosDeFiltros({ estados: ["entrada"], tallerId: "", q: "hp" })).toEqual({
+      estado: "entrada",
+      q: "hp",
+    });
   });
 });

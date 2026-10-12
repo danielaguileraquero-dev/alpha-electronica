@@ -1,5 +1,7 @@
 // Lógica pura de los listados de órdenes (panel y portal).
 import { escaparFiltroPostgrest } from "@/lib/postgrest";
+import { listaDeParametro, primero, type ParametrosBusqueda } from "@/lib/url";
+import { esEstadoOrden, type EstadoOrden } from "./estados";
 
 export type OrdenEnlazada = { id: string; numero: string };
 
@@ -51,4 +53,25 @@ export function condicionesBusqueda(q: string): string[] {
   ];
   if (/^\d+$/.test(q)) condiciones.push(`numero.eq.${q}`);
   return condiciones;
+}
+
+// Filtros del listado del panel tal como llegan en la URL. Los usan el
+// listado y la exportación a CSV, para que exporten exactamente lo mismo.
+export type FiltrosListado = { estados: EstadoOrden[]; tallerId: string; q: string };
+
+export function leerFiltros(sp: ParametrosBusqueda): FiltrosListado {
+  return {
+    estados: listaDeParametro(sp.estado).filter(esEstadoOrden),
+    tallerId: primero(sp.taller),
+    q: primero(sp.q).trim(),
+  };
+}
+
+// Los mismos filtros como parámetros de URL (sin la página).
+export function parametrosDeFiltros({ estados, tallerId, q }: FiltrosListado) {
+  const params: Record<string, string> = {};
+  if (estados.length) params.estado = estados.join(",");
+  if (tallerId) params.taller = tallerId;
+  if (q) params.q = q;
+  return params;
 }
