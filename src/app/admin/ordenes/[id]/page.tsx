@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Printer } from "lucide-react";
 import { InsigniaEstadoOrden } from "@/components/ordenes/insignia-estado";
 import { esReabrible } from "@/lib/ordenes/estados";
 import { createClient } from "@/lib/supabase/server";
@@ -102,6 +103,13 @@ export default async function OrdenPage({ params, searchParams }: Props) {
         <InsigniaEstadoOrden estado={orden.estado} />
         <span className="text-sm text-slate-600">{orden.talleres?.nombre ?? "—"}</span>
         <span className="text-sm text-slate-500">Ref. cliente: {orden.ref_cliente || "—"}</span>
+        <Link
+          href={`/admin/ordenes/${id}/resguardo`}
+          className="ml-auto inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
+        >
+          <Printer className="h-4 w-4" />
+          Imprimir resguardo
+        </Link>
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
