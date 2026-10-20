@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Printer } from "lucide-react";
+import { CabeceraPanel } from "@/components/admin/cabecera-panel";
+import { CLASES_TARJETA, CLASES_TITULO_TARJETA } from "@/components/admin/estilos-panel";
 import { InsigniaEstadoOrden } from "@/components/ordenes/insignia-estado";
 import { esReabrible } from "@/lib/ordenes/estados";
 import { obtenerFotosOrden } from "@/lib/ordenes/fotos-servidor";
@@ -92,44 +94,53 @@ export default async function OrdenPage({ params, searchParams }: Props) {
   const volver = new URLSearchParams(primero(sp.volver)).toString();
   const hrefVolver = `/admin/ordenes${volver ? `?${volver}` : ""}`;
 
+  const anterioresMismaSerie = anteriores ?? [];
+
   return (
-    <div className="flex flex-col gap-4">
-      <Link href={hrefVolver} className="text-sm text-slate-500 hover:text-slate-900">
-        ← Volver al listado
-      </Link>
+    <div className="flex flex-col gap-5">
+      <CabeceraPanel
+        volver={{ href: hrefVolver, texto: "Órdenes" }}
+        titulo={
+          <span className="flex flex-wrap items-center gap-3">
+            <span className="tabular-nums">Orden nº {orden.numero}</span>
+            <InsigniaEstadoOrden estado={orden.estado} conPunto />
+          </span>
+        }
+        descripcion={
+          <>
+            {orden.talleres?.nombre ?? "Sin servicio técnico"}
+            {orden.ref_cliente ? `, ref. ${orden.ref_cliente}` : ", sin referencia"}
+          </>
+        }
+        acciones={
+          <Link
+            href={`/admin/ordenes/${id}/resguardo`}
+            className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+          >
+            <Printer className="h-4 w-4" />
+            Imprimir resguardo
+          </Link>
+        }
+      />
 
-      <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-2xl font-semibold text-slate-900">
-          <span className="text-base font-normal text-slate-500">Nº</span>{" "}
-          <span className="font-mono">{orden.numero}</span>
-        </h1>
-        <InsigniaEstadoOrden estado={orden.estado} />
-        <span className="text-sm text-slate-600">{orden.talleres?.nombre ?? "—"}</span>
-        <span className="text-sm text-slate-500">Ref. cliente: {orden.ref_cliente || "—"}</span>
-        <Link
-          href={`/admin/ordenes/${id}/resguardo`}
-          className="ml-auto inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
-        >
-          <Printer className="h-4 w-4" />
-          Imprimir resguardo
-        </Link>
-      </div>
+      {/* Lo primero que hay que ver: si el aparato ya vino, puede entrar en garantía. */}
+      <GarantiaOrden anteriores={anterioresMismaSerie} />
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        <div className="flex flex-col gap-4 lg:col-span-2">
-          <div className="rounded-lg border border-slate-200 bg-white p-4">
-            <h2 className="mb-3 text-sm font-semibold text-slate-900">Datos del aparato</h2>
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+        <div className="flex flex-col gap-5 lg:col-span-2">
+          <section className={CLASES_TARJETA}>
+            <h2 className={CLASES_TITULO_TARJETA}>Datos del aparato</h2>
             <FormularioAparato orden={orden} />
-          </div>
-
-          <PanelFotos ordenId={id} fotos={fotos} />
+          </section>
 
           <PanelPresupuesto ordenId={id} />
+
+          <PanelFotos ordenId={id} fotos={fotos} />
         </div>
 
-        <div className="flex flex-col gap-4">
-          <div className="rounded-lg border border-slate-200 bg-white p-4">
-            <h2 className="mb-3 text-sm font-semibold text-slate-900">Estado</h2>
+        <div className="flex flex-col gap-5">
+          <section className={CLASES_TARJETA}>
+            <h2 className={CLASES_TITULO_TARJETA}>Estado</h2>
             <FormularioEstado ordenId={id} estadoActual={orden.estado} />
             {esReabrible(orden.estado) && (
               <div className="mt-3">
@@ -137,16 +148,14 @@ export default async function OrdenPage({ params, searchParams }: Props) {
               </div>
             )}
             <HistorialOrden eventos={historial} />
-          </div>
-
-          <div className="rounded-lg border border-slate-200 bg-white p-4">
-            <h2 className="mb-3 text-sm font-semibold text-slate-900">Precintos</h2>
-            <PanelPrecintos ordenId={id} precintos={precintos ?? []} />
-          </div>
+          </section>
 
           <FormularioNotaInterna ordenId={id} notaInicial={nota?.nota ?? ""} />
 
-          <GarantiaOrden anteriores={anteriores ?? []} />
+          <section className={CLASES_TARJETA}>
+            <h2 className={CLASES_TITULO_TARJETA}>Precintos</h2>
+            <PanelPrecintos ordenId={id} precintos={precintos ?? []} />
+          </section>
         </div>
       </div>
     </div>

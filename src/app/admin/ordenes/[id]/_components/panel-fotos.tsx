@@ -1,3 +1,4 @@
+import { CLASES_TARJETA } from "@/components/admin/estilos-panel";
 import { GaleriaFotos } from "@/components/ordenes/galeria-fotos";
 import { BotonAccionConfirmada } from "@/components/ui/boton-accion-confirmada";
 import type { FotoOrden } from "@/lib/ordenes/fotos-servidor";
@@ -8,8 +9,8 @@ import { SubirFotos } from "./subir-fotos";
 // técnico las ve en su portal.
 export function PanelFotos({ ordenId, fotos }: { ordenId: string; fotos: FotoOrden[] }) {
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-4">
-      <h2 className="mb-1 text-sm font-semibold text-slate-900">Fotos del aparato</h2>
+    <section className={CLASES_TARJETA}>
+      <h2 className="mb-1 text-base font-semibold text-slate-900">Fotos del aparato</h2>
       <p className="mb-3 text-xs text-slate-500">
         Cómo llegó el aparato. El servicio técnico también las ve en su portal.
       </p>
@@ -36,6 +37,6 @@ export function PanelFotos({ ordenId, fotos }: { ordenId: string; fotos: FotoOrd
 
         <SubirFotos ordenId={ordenId} />
       </div>
-    </div>
+    </section>
   );
 }

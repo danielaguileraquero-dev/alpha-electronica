@@ -22,10 +22,9 @@ export function FormularioNotaInterna({
   const mostrarGuardado = useAvisoTemporal(estado.guardadoEn);
 
   return (
-    <div className="rounded-lg border border-amber-300 bg-amber-50 p-3">
-      <p className="mb-2 text-xs font-semibold tracking-wide text-amber-800 uppercase">
-        Nota interna — no visible para el cliente
-      </p>
+    <section className="rounded-xl border border-l-4 border-amber-200 border-l-amber-400 bg-amber-50 p-5">
+      <h2 className="text-base font-semibold text-amber-950">Nota interna</h2>
+      <p className="mb-3 text-sm text-amber-800">El servicio técnico no la ve nunca.</p>
       <form action={formAction} className="flex flex-col gap-2">
         <label htmlFor="nota-interna" className="sr-only">
           Nota interna
@@ -58,6 +57,6 @@ export function FormularioNotaInterna({
           </p>
         )}
       </form>
-    </div>
+    </section>
   );
 }

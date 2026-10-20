@@ -16,16 +16,22 @@ export function GarantiaOrden({ anteriores }: { anteriores: OrdenAnterior[] }) {
   if (anteriores.length === 0) return null;
 
   return (
-    <div className="rounded-lg border border-indigo-300 bg-indigo-50 p-4">
-      <h2 className="mb-3 text-sm font-semibold text-indigo-900">
+    <section className="rounded-xl border border-l-4 border-indigo-200 border-l-indigo-500 bg-indigo-50 p-5">
+      <h2 className="text-base font-semibold text-indigo-950">
         Este aparato ya pasó por aquí antes
       </h2>
-      <ul className="flex flex-col gap-3">
+      <p className="mt-0.5 mb-3 text-sm text-indigo-800">
+        Mismo número de serie. Revisa si la reparación entra en garantía.
+      </p>
+      <ul className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
         {anteriores.map((anterior) => (
-          <li key={anterior.id} className="rounded-md border border-indigo-200 bg-white p-2 text-sm">
+          <li
+            key={anterior.id}
+            className="rounded-lg border border-indigo-100 bg-white p-3 text-sm"
+          >
             <Link
               href={`/admin/ordenes/${anterior.id}`}
-              className="font-mono font-medium text-indigo-900 underline"
+              className="font-semibold text-indigo-900 underline tabular-nums"
             >
               Nº {anterior.numero}
             </Link>
@@ -43,6 +49,6 @@ export function GarantiaOrden({ anteriores }: { anteriores: OrdenAnterior[] }) {
           </li>
         ))}
       </ul>
-    </div>
+    </section>
   );
 }

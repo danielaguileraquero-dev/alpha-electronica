@@ -1,6 +1,5 @@
-import { InsigniaEstadoOrden } from "@/components/ordenes/insignia-estado";
 import { formatearFechaHora } from "@/lib/formato";
-import type { EstadoOrden } from "@/lib/ordenes/estados";
+import { ESTADOS_ORDEN, type EstadoOrden } from "@/lib/ordenes/estados";
 
 export type EventoHistorial = {
   id: string;
@@ -10,24 +9,34 @@ export type EventoHistorial = {
   autor: string | null;
 };
 
+// Línea de tiempo de los cambios de estado, del más reciente al más antiguo.
+// Cada punto lleva el color de su estado.
 export function HistorialOrden({ eventos }: { eventos: EventoHistorial[] }) {
   return (
-    <>
-      <h3 className="mt-4 mb-2 text-xs font-semibold tracking-wide text-slate-500 uppercase">
-        Historial
-      </h3>
-      <ul className="flex flex-col gap-2">
-        {eventos.map((evento) => (
-          <li key={evento.id} className="text-sm">
-            <InsigniaEstadoOrden estado={evento.estado} />
-            <p className="mt-0.5 text-xs text-slate-500">
-              {formatearFechaHora(evento.creado_en)} — {evento.autor || "—"}
-            </p>
-            {evento.nota && <p className="mt-0.5 text-sm text-slate-700">{evento.nota}</p>}
-          </li>
-        ))}
-        {eventos.length === 0 && <li className="text-sm text-slate-500">Sin eventos.</li>}
-      </ul>
-    </>
+    <div className="mt-5 border-t border-slate-100 pt-4">
+      <h3 className="mb-3 text-sm font-semibold text-slate-900">Historial</h3>
+      {eventos.length === 0 ? (
+        <p className="text-sm text-slate-500">Sin cambios de estado todavía.</p>
+      ) : (
+        <ol className="relative flex flex-col gap-4 border-l-2 border-slate-100 pl-5">
+          {eventos.map((evento) => {
+            const { etiqueta, punto, texto } = ESTADOS_ORDEN[evento.estado];
+            return (
+              <li key={evento.id} className="relative">
+                <span
+                  className={`absolute top-1.5 -left-[27px] h-3 w-3 rounded-full ring-4 ring-white ${punto}`}
+                />
+                <p className={`text-sm font-medium ${texto}`}>{etiqueta}</p>
+                <p className="text-xs text-slate-500">
+                  {formatearFechaHora(evento.creado_en)}
+                  {evento.autor ? `, por ${evento.autor}` : ""}
+                </p>
+                {evento.nota && <p className="mt-1 text-sm text-slate-700">{evento.nota}</p>}
+              </li>
+            );
+          })}
+        </ol>
+      )}
+    </div>
   );
 }

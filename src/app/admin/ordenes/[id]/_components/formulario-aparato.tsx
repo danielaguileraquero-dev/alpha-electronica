@@ -138,7 +138,7 @@ export function FormularioAparato({ orden }: { orden: Orden }) {
         <textarea
           id="reparacion"
           name="reparacion"
-          rows={6}
+          rows={3}
           defaultValue={valores.reparacion}
           className={CLASES_INPUT}
         />

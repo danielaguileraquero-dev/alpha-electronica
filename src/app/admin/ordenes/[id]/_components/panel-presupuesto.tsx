@@ -1,3 +1,4 @@
+import { CLASES_TARJETA, CLASES_TITULO_TARJETA } from "@/components/admin/estilos-panel";
 import { InsigniaEstadoPresupuesto } from "@/components/ordenes/insignia-estado";
 import { ListaLineasPresupuesto } from "@/components/ordenes/lista-lineas-presupuesto";
 import { BotonAccionConfirmada } from "@/components/ui/boton-accion-confirmada";
@@ -27,8 +28,8 @@ export async function PanelPresupuesto({ ordenId }: { ordenId: string }) {
   const [actual, ...anteriores] = data ?? [];
 
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-4">
-      <h2 className="mb-3 text-sm font-semibold text-slate-900">Presupuesto</h2>
+    <section className={CLASES_TARJETA}>
+      <h2 className={CLASES_TITULO_TARJETA}>Presupuesto</h2>
 
       {!actual && (
         <BotonAccionConfirmada
@@ -55,7 +56,7 @@ export async function PanelPresupuesto({ ordenId }: { ordenId: string }) {
       )}
 
       {anteriores.length > 0 && <HistoricoVersiones presupuestos={anteriores} />}
-    </div>
+    </section>
   );
 }
 
@@ -65,7 +66,9 @@ function VistaPendiente({ presupuesto, ordenId }: { presupuesto: Presupuesto; or
       <div className="flex flex-wrap items-center gap-2">
         <InsigniaEstadoPresupuesto estado={presupuesto.estado} />
         {presupuesto.enviado_en && (
-          <span className="text-sm text-slate-500">Enviado {haceTiempo(presupuesto.enviado_en)}</span>
+          <span className="text-sm text-slate-500">
+            Enviado {haceTiempo(presupuesto.enviado_en)}
+          </span>
         )}
       </div>
 
