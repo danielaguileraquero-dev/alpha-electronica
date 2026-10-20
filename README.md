@@ -6,11 +6,11 @@ Web y sistema de gestión de reparaciones para un taller de electrónica real de
 
 ## Estado
 
-**En uso por el taller**, publicada en Vercel (todavía sin dominio propio). Con ella gestiona las órdenes que le envían los servicios técnicos.
+**Terminada y funcionando en local**, pendiente de publicar en el hosting y el dominio del cliente.
 
 Próximos pasos:
 
-- **Avisos por email**: ya están programados (presupuesto enviado y aparato listo para recoger), pero desactivados hasta tener el dominio verificado en Resend. Para activarlos basta con definir `RESEND_API_KEY` y `EMAIL_REMITENTE` en Vercel y mencionar Resend en la política de privacidad.
+- **Avisos por email**: ya están programados (presupuesto enviado y aparato listo para recoger), pero desactivados hasta verificar el dominio del cliente en Resend. Para activarlos basta con definir `RESEND_API_KEY` y `EMAIL_REMITENTE` en el servidor y mencionar Resend en la política de privacidad.
 - **Consulta pública para particulares**: hoy las órdenes pertenecen solo a servicios técnicos; los particulares preguntan por WhatsApp. Falta definir cómo se registrarían sus reparaciones.
 - **Monitorización de errores** con Sentry: el registro de errores ya está centralizado en una sola función (`registrarError`), así que conectarlo no obliga a tocar el resto del código.
 - **Actualizar a Next.js 16.**
@@ -51,7 +51,7 @@ Próximos pasos:
 - **Tailwind CSS 4**
 - **Zod** para validar todo lo que llega del usuario
 - **Vitest** (tests unitarios) y **Playwright** (test de punta a punta)
-- **GitHub Actions** (lint, tests y build en cada push) y **Vercel**
+- **GitHub Actions** (lint, tests y build en cada push)
 
 ## Cómo ejecutarlo en local
 
@@ -63,7 +63,7 @@ cp .env.example .env.local   # y rellenar las claves del proyecto
 npm run dev
 ```
 
-La base de datos se crea ejecutando [`supabase/schema.sql`](supabase/schema.sql) en el SQL Editor de Supabase. En [`supabase/migraciones/`](supabase/migraciones) están los cambios que se han ido aplicando sobre la base de datos de producción.
+La base de datos se crea ejecutando [`supabase/schema.sql`](supabase/schema.sql) en el SQL Editor de Supabase. En [`supabase/migraciones/`](supabase/migraciones) están los cambios que se han ido aplicando sobre la base de datos real.
 
 Variables de entorno (ver [`.env.example`](.env.example)):
 
@@ -116,7 +116,7 @@ Los componentes que solo usa una ruta viven en su carpeta `_components/`; los co
 - **Operaciones atómicas en la base de datos.** Enviar, retirar o responder un presupuesto y reabrir una orden tocan varias tablas a la vez, así que son funciones de PostgreSQL que se aplican enteras o no se aplican. Antes eran varias llamadas seguidas desde Next.js que podían quedarse a medias.
 - **Tipos generados y validación en el servidor.** Los tipos de TypeScript salen de la propia base de datos (`npm run db:tipos`) y todo lo que envía el usuario pasa por un esquema de Zod. Los errores técnicos se registran en un único sitio y al usuario se le enseña un mensaje claro.
 - **Contraseñas de los servicios técnicos guardadas.** Los accesos los crea el taller y se entregan a mano; el cliente pidió poder consultarlas cuando alguien la pierde. Se guardan en una tabla aparte que solo puede leer el admin. Es una decisión consciente de negocio, no un descuido.
-- **Hora de Canarias en todo.** Las fechas se calculan siempre con la zona `Atlantic/Canary`, porque el servidor de Vercel trabaja en UTC y a ciertas horas daría el día equivocado.
+- **Hora de Canarias en todo.** Las fechas se calculan siempre con la zona `Atlantic/Canary`, porque los servidores suelen trabajar en UTC y a ciertas horas darían el día equivocado.
 
 ## Autor
 
