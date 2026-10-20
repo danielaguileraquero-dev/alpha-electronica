@@ -4,9 +4,11 @@ import {
   InsigniaEstadoOrden,
   InsigniaEstadoPresupuesto,
 } from "@/components/ordenes/insignia-estado";
+import { GaleriaFotos } from "@/components/ordenes/galeria-fotos";
 import { ListaLineasPresupuesto } from "@/components/ordenes/lista-lineas-presupuesto";
 import { requerirPerfil } from "@/lib/auth/helpers";
 import { formatearEuros, formatearFechaHora } from "@/lib/formato";
+import { obtenerFotosOrden } from "@/lib/ordenes/fotos-servidor";
 import { ordenarLineas } from "@/lib/ordenes/presupuesto";
 import { createClient } from "@/lib/supabase/server";
 import { DatosAparato } from "./_components/datos-aparato";
@@ -52,7 +54,7 @@ export default async function OrdenPortalPage({ params }: Props) {
     notFound();
   }
 
-  const [{ data: precintos }, { data: eventos }, { data: presupuestos }] = await Promise.all([
+  const [{ data: precintos }, { data: eventos }, { data: presupuestos }, fotos] = await Promise.all([
     supabase
       .from("precintos")
       .select("id, codigo")
@@ -72,6 +74,7 @@ export default async function OrdenPortalPage({ params }: Props) {
       .eq("orden_id", id)
       .neq("estado", "borrador")
       .order("version", { ascending: false }),
+    obtenerFotosOrden(supabase, id),
   ]);
 
   const [actual, ...anteriores] = presupuestos ?? [];
@@ -122,6 +125,13 @@ export default async function OrdenPortalPage({ params }: Props) {
         </div>
 
         <DatosAparato orden={orden} />
+
+        {fotos.length > 0 && (
+          <div className="rounded-lg border border-slate-200 bg-white p-4">
+            <h2 className="mb-3 text-sm font-semibold text-slate-900">Fotos del aparato</h2>
+            <GaleriaFotos fotos={fotos} />
+          </div>
+        )}
 
         <div className="rounded-lg border border-slate-200 bg-white p-4">
           <h2 className="text-sm font-semibold text-slate-900">Precintos</h2>

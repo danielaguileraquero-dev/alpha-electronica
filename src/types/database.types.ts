@@ -134,6 +134,38 @@ export type Database = {
           },
         ]
       }
+      ordenes_fotos: {
+        Row: {
+          creado_en: string
+          creado_por: string | null
+          id: string
+          orden_id: string
+          ruta: string
+        }
+        Insert: {
+          creado_en?: string
+          creado_por?: string | null
+          id?: string
+          orden_id: string
+          ruta: string
+        }
+        Update: {
+          creado_en?: string
+          creado_por?: string | null
+          id?: string
+          orden_id?: string
+          ruta?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ordenes_fotos_orden_id_fkey"
+            columns: ["orden_id"]
+            isOneToOne: false
+            referencedRelation: "ordenes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       ordenes_notas: {
         Row: {
           actualizado_en: string

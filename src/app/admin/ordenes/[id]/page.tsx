@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Printer } from "lucide-react";
 import { InsigniaEstadoOrden } from "@/components/ordenes/insignia-estado";
 import { esReabrible } from "@/lib/ordenes/estados";
+import { obtenerFotosOrden } from "@/lib/ordenes/fotos-servidor";
 import { createClient } from "@/lib/supabase/server";
 import { primero, type ParametrosBusqueda } from "@/lib/url";
 import { BotonReabrirOrden } from "./_components/boton-reabrir-orden";
@@ -12,6 +13,7 @@ import { FormularioEstado } from "./_components/formulario-estado";
 import { FormularioNotaInterna } from "./_components/formulario-nota-interna";
 import { GarantiaOrden, type OrdenAnterior } from "./_components/garantia-orden";
 import { HistorialOrden } from "./_components/historial-orden";
+import { PanelFotos } from "./_components/panel-fotos";
 import { PanelPrecintos } from "./_components/panel-precintos";
 import { PanelPresupuesto } from "./_components/panel-presupuesto";
 
@@ -43,7 +45,7 @@ export default async function OrdenPage({ params, searchParams }: Props) {
     notFound();
   }
 
-  const [{ data: precintos }, { data: eventos }, { data: nota }, { data: anteriores }] =
+  const [{ data: precintos }, { data: eventos }, { data: nota }, { data: anteriores }, fotos] =
     await Promise.all([
       supabase
         .from("precintos")
@@ -66,6 +68,7 @@ export default async function OrdenPage({ params, searchParams }: Props) {
             .neq("id", id)
             .order("fecha_entrada", { ascending: false, nullsFirst: false })
         : Promise.resolve({ data: [] as OrdenAnterior[] }),
+      obtenerFotosOrden(supabase, id),
     ]);
 
   // Nombre de quien hizo cada cambio de estado.
@@ -118,6 +121,8 @@ export default async function OrdenPage({ params, searchParams }: Props) {
             <h2 className="mb-3 text-sm font-semibold text-slate-900">Datos del aparato</h2>
             <FormularioAparato orden={orden} />
           </div>
+
+          <PanelFotos ordenId={id} fotos={fotos} />
 
           <PanelPresupuesto ordenId={id} />
         </div>
