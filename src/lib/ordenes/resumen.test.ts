@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { nombreMes, totalesResumen } from "./resumen";
+import { mesCorto, nombreMes, totalesResumen, compararConMes } from "./resumen";
 
 describe("nombreMes", () => {
   it("escribe el mes en español con mayúscula inicial", () => {
@@ -20,5 +20,26 @@ describe("totalesResumen", () => {
 
   it("sin meses, todo a cero", () => {
     expect(totalesResumen([])).toEqual({ entradas: 0, entregadas: 0, cobrado: 0 });
+  });
+});
+
+describe("mesCorto", () => {
+  it("abrevia el mes sin punto", () => {
+    expect(mesCorto("2026-10-01")).toBe("oct");
+    expect(mesCorto("2027-01-01")).toBe("ene");
+  });
+});
+
+describe("compararConMes", () => {
+  const entero = (n: number) => String(n);
+
+  it("indica el signo de la diferencia y el mes", () => {
+    expect(compararConMes(12, 9, "2026-09-01", entero)).toBe("+3 respecto a septiembre");
+    expect(compararConMes(1, 4, "2026-09-01", entero)).toBe("−3 respecto a septiembre");
+    expect(compararConMes(4, 4, "2026-09-01", entero)).toBe("Igual que septiembre");
+  });
+
+  it("redondea los importes a céntimos antes de comparar", () => {
+    expect(compararConMes(0.3, 0.1 + 0.2, "2026-09-01", entero)).toBe("Igual que septiembre");
   });
 });
