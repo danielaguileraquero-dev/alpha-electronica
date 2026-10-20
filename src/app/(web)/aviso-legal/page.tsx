@@ -3,16 +3,13 @@ import Link from "next/link";
 import { DatosTitular } from "@/components/web/legal/datos-titular";
 import { PaginaLegal } from "@/components/web/legal/pagina-legal";
 import { NEGOCIO } from "@/config/negocio";
+import { metadataPagina } from "@/lib/seo";
 
 const title = "Aviso legal";
 const description =
   "Aviso legal de Alpha Electrónica: datos identificativos, condiciones de acceso y uso del sitio web, y demás información exigida por la LSSI-CE.";
 
-export const metadata: Metadata = {
-  title,
-  description,
-  openGraph: { title, description },
-};
+export const metadata: Metadata = metadataPagina({ titulo: title, descripcion: description });
 
 export default function AvisoLegalPage() {
   return (

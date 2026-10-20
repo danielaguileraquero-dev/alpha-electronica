@@ -2,16 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PaginaLegal } from "@/components/web/legal/pagina-legal";
 import { NEGOCIO } from "@/config/negocio";
+import { metadataPagina } from "@/lib/seo";
 
 const title = "Política de cookies";
 const description =
   "Política de cookies de Alpha Electrónica: qué cookies técnicas y de terceros utiliza el sitio web y cómo gestionarlas.";
 
-export const metadata: Metadata = {
-  title,
-  description,
-  openGraph: { title, description },
-};
+export const metadata: Metadata = metadataPagina({ titulo: title, descripcion: description });
 
 export default function PoliticaDeCookiesPage() {
   return (

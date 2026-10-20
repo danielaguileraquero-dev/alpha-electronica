@@ -7,16 +7,13 @@ import placa from "@/assets/images/servicios/placa.webp";
 import { BloqueCategoria } from "@/components/web/servicios/bloque-categoria";
 import { CtaAveriado } from "@/components/web/servicios/cta-averiado";
 import { HeroServicios } from "@/components/web/servicios/hero-servicios";
+import { metadataPagina } from "@/lib/seo";
 
 const title = "Servicios de reparación";
 const description =
   "Reparación de ordenadores, móviles, consolas y electrónica a nivel de placa: reballing, microsoldadura y diagnóstico avanzado en Santa Cruz de Tenerife.";
 
-export const metadata: Metadata = {
-  title,
-  description,
-  openGraph: { title, description },
-};
+export const metadata: Metadata = metadataPagina({ titulo: title, descripcion: description });
 
 const CATEGORIAS = [
   {

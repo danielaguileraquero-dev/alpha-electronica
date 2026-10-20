@@ -3,16 +3,13 @@ import Link from "next/link";
 import { DatosTitular } from "@/components/web/legal/datos-titular";
 import { PaginaLegal } from "@/components/web/legal/pagina-legal";
 import { NEGOCIO } from "@/config/negocio";
+import { metadataPagina } from "@/lib/seo";
 
 const title = "Política de privacidad";
 const description =
   "Política de privacidad de Alpha Electrónica: qué datos tratamos, con qué finalidad y qué derechos tienes como usuario.";
 
-export const metadata: Metadata = {
-  title,
-  description,
-  openGraph: { title, description },
-};
+export const metadata: Metadata = metadataPagina({ titulo: title, descripcion: description });
 
 export default function PoliticaDePrivacidadPage() {
   return (
