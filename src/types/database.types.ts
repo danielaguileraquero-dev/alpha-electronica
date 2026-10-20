@@ -367,6 +367,15 @@ export type Database = {
         }
         Returns: undefined
       }
+      resumen_mensual: {
+        Args: { p_meses?: number }
+        Returns: {
+          cobrado: number
+          entradas: number
+          entregadas: number
+          mes: string
+        }[]
+      }
       retirar_presupuesto: {
         Args: { p_presupuesto_id: string }
         Returns: undefined

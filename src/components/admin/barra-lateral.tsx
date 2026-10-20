@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ClipboardList, Globe, Wrench } from "lucide-react";
+import { ClipboardList, Globe, TrendingUp, Wrench } from "lucide-react";
 import isotipo from "@/assets/images/marca/isotipo.webp";
 import logo from "@/assets/images/marca/logo.webp";
 import { logout } from "@/lib/auth/actions";
@@ -12,6 +12,7 @@ import { BotonCerrarSesion } from "./boton-cerrar-sesion";
 const ENLACES = [
   { href: "/admin/ordenes", label: "Órdenes", icono: ClipboardList },
   { href: "/admin/talleres", label: "Servicios técnicos", icono: Wrench },
+  { href: "/admin/resumen", label: "Resumen", icono: TrendingUp },
 ];
 
 export function BarraLateral({ onNavegar }: { onNavegar?: () => void }) {

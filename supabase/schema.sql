@@ -576,6 +576,56 @@ begin
 end;
 $$;
 
+-- Resumen mensual del panel: entradas, entregas y cobrado de los últimos
+-- p_meses meses (hora de Canarias), con ceros en los meses sin movimiento.
+create function resumen_mensual(p_meses int default 12)
+returns table (mes date, entradas bigint, entregadas bigint, cobrado numeric)
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+declare
+  v_mes_actual date := date_trunc('month', (now() at time zone 'Atlantic/Canary'))::date;
+  v_meses int := least(greatest(coalesce(p_meses, 12), 1), 60);
+begin
+  if not es_admin() then
+    raise exception 'No autorizado';
+  end if;
+
+  return query
+  with meses as (
+    select (v_mes_actual - make_interval(months => n))::date as mes
+    from generate_series(0, v_meses - 1) as n
+  ),
+  entradas as (
+    select date_trunc('month', o.fecha_entrada)::date as mes, count(*) as total
+    from ordenes o
+    where o.fecha_entrada >= (v_mes_actual - make_interval(months => v_meses - 1))::date
+    group by 1
+  ),
+  entregas as (
+    select
+      date_trunc('month', o.fecha_salida)::date as mes,
+      count(*) as total,
+      coalesce(sum(o.monto_final), 0) as cobrado
+    from ordenes o
+    where o.estado = 'entregado'
+      and o.fecha_salida >= (v_mes_actual - make_interval(months => v_meses - 1))::date
+    group by 1
+  )
+  select
+    m.mes,
+    coalesce(e.total, 0),
+    coalesce(s.total, 0),
+    coalesce(s.cobrado, 0)
+  from meses m
+  left join entradas e on e.mes = m.mes
+  left join entregas s on s.mes = m.mes
+  order by m.mes desc;
+end;
+$$;
+
 -- Las RPC solo pueden llamarlas usuarios con sesión; las del panel, además,
 -- comprueban dentro que quien llama es admin.
 revoke execute on function responder_presupuesto(uuid, boolean, uuid[]) from public, anon;
@@ -584,6 +634,7 @@ revoke execute on function guardar_lineas_presupuesto(uuid, jsonb) from public, 
 revoke execute on function enviar_presupuesto(uuid) from public, anon;
 revoke execute on function retirar_presupuesto(uuid) from public, anon;
 revoke execute on function reabrir_orden(uuid, text) from public, anon;
+revoke execute on function resumen_mensual(int) from public, anon;
 
 grant execute on function responder_presupuesto(uuid, boolean, uuid[]) to authenticated;
 grant execute on function decidir_destino(uuid, boolean) to authenticated;
@@ -591,6 +642,7 @@ grant execute on function guardar_lineas_presupuesto(uuid, jsonb) to authenticat
 grant execute on function enviar_presupuesto(uuid) to authenticated;
 grant execute on function retirar_presupuesto(uuid) to authenticated;
 grant execute on function reabrir_orden(uuid, text) to authenticated;
+grant execute on function resumen_mensual(int) to authenticated;
 
 -- ============================================================
 -- RLS
