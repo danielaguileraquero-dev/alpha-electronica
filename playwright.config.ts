@@ -13,6 +13,8 @@ export default defineConfig({
   timeout: 120_000,
   expect: { timeout: 15_000 },
   workers: 1,
+  // En GitHub Actions, un reintento por si el primer arranque va lento.
+  retries: process.env.CI ? 1 : 0,
   reporter: "list",
   globalSetup: "./e2e/preparar.ts",
   use: {

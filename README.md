@@ -2,7 +2,7 @@
 
 Web y sistema de gestión de reparaciones para un taller de electrónica real de Santa Cruz de Tenerife: web pública, panel de administración para el taller y portal privado para los servicios técnicos que le envían aparatos.
 
-![CI](https://github.com/danielaguileraquerodev-ctrl/alpha-electronica/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/danielaguileraquerodev-ctrl/alpha-electronica/actions/workflows/ci.yml/badge.svg) ![Test e2e](https://github.com/danielaguileraquerodev-ctrl/alpha-electronica/actions/workflows/e2e.yml/badge.svg)
 
 ## Estado
 
@@ -13,7 +13,6 @@ Próximos pasos:
 - **Avisos por email**: ya están programados (presupuesto enviado y aparato listo para recoger), pero desactivados hasta verificar el dominio del cliente en Resend. Para activarlos basta con definir `RESEND_API_KEY` y `EMAIL_REMITENTE` en el servidor y mencionar Resend en la política de privacidad.
 - **Consulta pública para particulares**: hoy las órdenes pertenecen solo a servicios técnicos; los particulares preguntan por WhatsApp. Falta definir cómo se registrarían sus reparaciones.
 - **Monitorización de errores** con Sentry: el registro de errores ya está centralizado en una sola función (`registrarError`), así que conectarlo no obliga a tocar el resto del código.
-- **Test e2e en GitHub Actions**: hoy se ejecuta en local; en CI necesitaría las claves del proyecto de pruebas como _secrets_.
 
 ## Funcionalidades
 
@@ -50,7 +49,7 @@ Próximos pasos:
 - **Tailwind CSS 4**
 - **Zod** para validar todo lo que llega del usuario
 - **Vitest** (tests unitarios) y **Playwright** (test de punta a punta)
-- **GitHub Actions** (lint, tests y build en cada push)
+- **GitHub Actions**: lint, tests, build y test e2e en cada push
 
 ## Cómo ejecutarlo en local
 
@@ -85,7 +84,7 @@ npm run test:e2e   # test de punta a punta (ver abajo)
 
 ### Test de punta a punta
 
-`npm run test:e2e` abre un navegador y recorre el flujo principal: el admin crea una orden y envía un presupuesto, y el servicio técnico lo acepta desde su portal. Crea datos reales, así que **se ejecuta contra un proyecto de Supabase solo de pruebas** (con `supabase/schema.sql` aplicado), con sus claves en `.env.test.local` (ver `e2e/entorno.ts`). Los usuarios de prueba se crean solos. El test se niega a arrancar si detecta las claves de producción. En el plan gratuito, Supabase pausa los proyectos tras una semana sin uso: si el test no conecta, hay que reactivar el proyecto desde su panel.
+`npm run test:e2e` abre un navegador y recorre el flujo principal: el admin crea una orden y envía un presupuesto, y el servicio técnico lo acepta desde su portal. Crea datos reales, así que **se ejecuta contra un proyecto de Supabase solo de pruebas** (con `supabase/schema.sql` aplicado), con sus claves en `.env.test.local` (ver `e2e/entorno.ts`). Los usuarios de prueba se crean solos. El test se niega a arrancar si detecta las claves de producción. En GitHub Actions se ejecuta en cada push a `main` ([`e2e.yml`](.github/workflows/e2e.yml)), con esas mismas variables guardadas como _secrets_ del repositorio. En el plan gratuito, Supabase pausa los proyectos tras una semana sin uso: si el test no conecta, hay que reactivar el proyecto desde su panel.
 
 ### Datos de ejemplo
 
