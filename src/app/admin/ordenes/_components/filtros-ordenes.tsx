@@ -51,7 +51,7 @@ export function FiltrosOrdenes({
     <form
       method="GET"
       action="/admin/ordenes"
-      className="flex flex-col gap-4 rounded-lg border border-slate-200 bg-white p-3 md:flex-row md:flex-wrap md:items-end"
+      className="flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm md:flex-row md:flex-wrap md:items-end"
     >
       <div className="relative w-full max-w-[520px]">
         <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />

@@ -14,30 +14,35 @@ export const GRUPOS_INDICADORES = {
   listas: ["terminado", "devolucion"],
 } as const satisfies Record<keyof ContadoresOrdenes, readonly EstadoOrden[]>;
 
+// Cada indicador lleva el color de los estados que agrupa, el mismo de la
+// franja de las filas del listado.
 const INDICADORES = [
   {
     clave: "pendientes",
     etiqueta: "Pendientes de respuesta",
+    detalle: "Presupuestos enviados sin contestar",
     icono: Clock,
-    colorIcono: "bg-amber-100 text-amber-600",
-    colorValor: "text-amber-600",
-    barraActiva: "bg-amber-500",
+    franja: "border-l-amber-400",
+    colorIcono: "bg-amber-100 text-amber-700",
+    activo: "bg-amber-50 ring-amber-300",
   },
   {
     clave: "enTaller",
     etiqueta: "En taller",
+    detalle: "Aceptadas o en reparación",
     icono: Wrench,
-    colorIcono: "bg-violet-100 text-violet-600",
-    colorValor: "text-violet-600",
-    barraActiva: "bg-violet-500",
+    franja: "border-l-indigo-500",
+    colorIcono: "bg-indigo-100 text-indigo-700",
+    activo: "bg-indigo-50 ring-indigo-300",
   },
   {
     clave: "listas",
     etiqueta: "Listas para recoger",
+    detalle: "Terminadas o para devolver",
     icono: Package,
-    colorIcono: "bg-green-100 text-green-600",
-    colorValor: "text-green-600",
-    barraActiva: "bg-green-500",
+    franja: "border-l-green-500",
+    colorIcono: "bg-green-100 text-green-700",
+    activo: "bg-green-50 ring-green-300",
   },
 ] as const;
 
@@ -51,36 +56,38 @@ export function IndicadoresOrdenes({
   estadosSeleccionados: readonly string[];
 }) {
   return (
-    <div className="grid grid-cols-1 divide-y divide-slate-200 overflow-hidden rounded-lg border border-slate-200 bg-white sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-      {INDICADORES.map(({ clave, etiqueta, icono: Icono, colorIcono, colorValor, barraActiva }) => {
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+      {INDICADORES.map(({ clave, etiqueta, detalle, icono: Icono, franja, colorIcono, activo }) => {
         const estados = GRUPOS_INDICADORES[clave];
         const href = `/admin/ordenes?${construirQuery(tallerId ? { taller: tallerId } : {}, {
           estado: estados.join(","),
         })}`;
-        const activo = mismoConjunto(estadosSeleccionados, estados);
+        const seleccionado = mismoConjunto(estadosSeleccionados, estados);
 
         return (
           <Link
             key={clave}
             href={href}
-            className="group relative flex items-center gap-4 px-5 py-6 hover:bg-slate-50"
+            aria-current={seleccionado ? "true" : undefined}
+            className={`group flex items-center gap-4 rounded-xl border border-l-4 border-slate-200 px-5 py-5 shadow-sm transition-colors ${franja} ${
+              seleccionado ? `ring-1 ${activo}` : "bg-white hover:bg-slate-50"
+            }`}
           >
             <span
-              className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full ${colorIcono}`}
+              className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-lg ${colorIcono}`}
             >
-              <Icono className="h-5.5 w-5.5" />
+              <Icono className="h-5 w-5" />
             </span>
             <div className="min-w-0">
-              <p className="mb-1.5 truncate text-sm text-slate-500">{etiqueta}</p>
-              <p className={`text-3xl font-semibold ${colorValor}`}>{contadores[clave]}</p>
+              <p className="text-3xl leading-none font-semibold text-slate-900 tabular-nums">
+                {contadores[clave]}
+              </p>
+              <p className="mt-1.5 truncate text-sm font-medium text-slate-700">{etiqueta}</p>
+              <p className="truncate text-xs text-slate-500">{detalle}</p>
             </div>
             <ChevronRight
               aria-hidden="true"
-              strokeWidth={2.5}
-              className="ml-auto h-7 w-7 shrink-0 text-brand-primary transition-transform duration-150 group-hover:translate-x-1"
-            />
-            <span
-              className={`absolute inset-x-0 bottom-0 h-1 ${activo ? barraActiva : "bg-transparent"}`}
+              className="ml-auto h-5 w-5 shrink-0 text-slate-300 transition-all duration-150 group-hover:translate-x-0.5 group-hover:text-brand-primary"
             />
           </Link>
         );

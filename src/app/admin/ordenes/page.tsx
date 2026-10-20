@@ -155,7 +155,7 @@ export default async function OrdenesPage({
       )}
 
       {!ordenes?.length ? (
-        <div className="rounded-lg border border-dashed border-slate-300 p-8 text-center">
+        <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center">
           {hayFiltros ? (
             <>
               <p className="text-sm text-slate-500">
@@ -181,7 +181,7 @@ export default async function OrdenesPage({
           )}
         </div>
       ) : (
-        <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
+        <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
           <TablaOrdenes ordenes={ordenes} hrefOrden={hrefOrden} />
           <PaginacionOrdenes
             pagina={pagina}

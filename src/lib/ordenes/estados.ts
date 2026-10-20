@@ -8,64 +8,75 @@ type Estilo = { etiqueta: string; fondo: string; texto: string };
 // Única paleta de estados de la aplicación (panel y portal). "sin_reparacion"
 // se aparta del rojo a propósito: el rojo de marca es para botones de acción,
 // no para decir que algo va mal.
-export const ESTADOS_ORDEN: Record<EstadoOrden, Estilo & { punto: string }> = {
+// `borde` es la franja de color con la que se marca cada orden en los listados.
+export const ESTADOS_ORDEN: Record<EstadoOrden, Estilo & { punto: string; borde: string }> = {
   entrada: {
     etiqueta: "Orden de entrada",
     punto: "bg-slate-400",
+    borde: "border-l-slate-300",
     fondo: "bg-slate-100",
     texto: "text-slate-700",
   },
   presupuestado: {
     etiqueta: "Presupuesto enviado",
     punto: "bg-amber-500",
+    borde: "border-l-amber-400",
     fondo: "bg-amber-50",
     texto: "text-amber-700",
   },
   aceptado: {
     etiqueta: "Aceptado",
     punto: "bg-blue-500",
+    borde: "border-l-blue-500",
     fondo: "bg-blue-50",
     texto: "text-blue-700",
   },
   rechazado: {
     etiqueta: "Rechazado",
     punto: "bg-red-500",
+    borde: "border-l-red-400",
     fondo: "bg-red-50",
     texto: "text-red-700",
   },
   en_reparacion: {
     etiqueta: "En reparación",
     punto: "bg-indigo-500",
+    borde: "border-l-indigo-500",
     fondo: "bg-indigo-50",
     texto: "text-indigo-700",
   },
   terminado: {
     etiqueta: "Listo para recoger",
     punto: "bg-green-500",
+    borde: "border-l-green-500",
     fondo: "bg-green-50",
     texto: "text-green-700",
   },
   entregado: {
     etiqueta: "Entregado",
     punto: "bg-slate-500",
+    borde: "border-l-slate-200",
     fondo: "bg-slate-100",
     texto: "text-slate-700",
   },
   sin_reparacion: {
     etiqueta: "Sin reparación",
     punto: "bg-rose-300",
+    borde: "border-l-rose-300",
     fondo: "bg-rose-50",
     texto: "text-rose-500",
   },
   devolucion: {
     etiqueta: "Devolución",
     punto: "bg-orange-500",
+    borde: "border-l-orange-400",
     fondo: "bg-orange-50",
     texto: "text-orange-700",
   },
   punto_limpio: {
     etiqueta: "Punto limpio",
     punto: "bg-stone-400",
+    borde: "border-l-stone-300",
     fondo: "bg-stone-100",
     texto: "text-stone-600",
   },

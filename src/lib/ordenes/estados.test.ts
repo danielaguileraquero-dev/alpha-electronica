@@ -19,9 +19,10 @@ describe("estados de orden", () => {
 
   it("cada estado tiene etiqueta y colores", () => {
     for (const estado of TODOS_LOS_ESTADOS) {
-      const { etiqueta, punto, fondo, texto } = ESTADOS_ORDEN[estado];
+      const { etiqueta, punto, borde, fondo, texto } = ESTADOS_ORDEN[estado];
       expect(etiqueta).not.toBe("");
       expect(punto).toMatch(/^bg-/);
+      expect(borde).toMatch(/^border-l-/);
       expect(fondo).toMatch(/^bg-/);
       expect(texto).toMatch(/^text-/);
     }
