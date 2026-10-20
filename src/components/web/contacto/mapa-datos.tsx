@@ -25,7 +25,7 @@ export function MapaDatos() {
             className="h-80 w-full rounded-2xl border border-neutral-200 shadow-sm md:h-130"
           />
 
-          <div className="relative z-10 mt-[-3rem] w-[92%] rounded-2xl border border-neutral-200 bg-white p-8 shadow-lg md:absolute md:top-1/2 md:right-10 md:mt-0 md:w-full md:max-w-md md:-translate-y-1/2">
+          <div className="relative z-10 mx-auto mt-[-3rem] w-[92%] rounded-2xl border border-neutral-200 bg-white p-8 shadow-lg md:absolute md:top-1/2 md:right-10 md:mx-0 md:mt-0 md:w-full md:max-w-md md:-translate-y-1/2">
             <a
               href={ENLACES_CONTACTO.mapa}
               target="_blank"
