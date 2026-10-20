@@ -13,7 +13,6 @@ Próximos pasos:
 - **Avisos por email**: ya están programados (presupuesto enviado y aparato listo para recoger), pero desactivados hasta verificar el dominio del cliente en Resend. Para activarlos basta con definir `RESEND_API_KEY` y `EMAIL_REMITENTE` en el servidor y mencionar Resend en la política de privacidad.
 - **Consulta pública para particulares**: hoy las órdenes pertenecen solo a servicios técnicos; los particulares preguntan por WhatsApp. Falta definir cómo se registrarían sus reparaciones.
 - **Monitorización de errores** con Sentry: el registro de errores ya está centralizado en una sola función (`registrarError`), así que conectarlo no obliga a tocar el resto del código.
-- **Actualizar a Next.js 16.**
 - **Test e2e en GitHub Actions**: hoy se ejecuta en local; en CI necesitaría las claves del proyecto de pruebas como _secrets_.
 
 ## Funcionalidades
@@ -45,7 +44,7 @@ Próximos pasos:
 
 ## Tecnologías
 
-- **Next.js 15** (App Router, Server Components y Server Actions) y **React 19**
+- **Next.js 16** (App Router, Server Components y Server Actions) y **React 19**
 - **TypeScript**
 - **Supabase**: Auth, PostgreSQL con Row Level Security, funciones RPC y Storage
 - **Tailwind CSS 4**

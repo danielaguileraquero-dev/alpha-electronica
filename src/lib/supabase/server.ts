@@ -22,7 +22,7 @@ export async function createClient() {
               cookieStore.set(name, value, options),
             );
           } catch {
-            // Llamado desde un Server Component: el middleware ya refresca
+            // Llamado desde un Server Component: el proxy ya refresca
             // la sesión.
           }
         },

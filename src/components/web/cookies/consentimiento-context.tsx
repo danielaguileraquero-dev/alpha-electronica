@@ -4,8 +4,7 @@ import {
   createContext,
   useCallback,
   useContext,
-  useEffect,
-  useState,
+  useSyncExternalStore,
   type ReactNode,
 } from "react";
 
@@ -15,6 +14,7 @@ import {
 export type EstadoConsentimientoCookies = "aceptado" | "rechazado" | null;
 
 const CLAVE_STORAGE = "cookie-consent";
+const EVENTO_CAMBIO = "cookie-consent-cambio";
 
 type ContextoConsentimiento = {
   /** null: todavía no ha decidido. */
@@ -31,32 +31,36 @@ type ContextoConsentimiento = {
 
 const ConsentimientoCookiesContext = createContext<ContextoConsentimiento | null>(null);
 
+// localStorage se lee como un almacén externo: en el servidor (y durante la
+// hidratación) React usa los valores "sin cargar" y justo después los del
+// navegador. Cada cambio avisa con un evento para que React vuelva a leer.
+function suscribir(alCambiar: () => void) {
+  window.addEventListener(EVENTO_CAMBIO, alCambiar);
+  return () => window.removeEventListener(EVENTO_CAMBIO, alCambiar);
+}
+
+function leerGuardado(): EstadoConsentimientoCookies {
+  const guardado = window.localStorage.getItem(CLAVE_STORAGE);
+  return guardado === "aceptado" || guardado === "rechazado" ? guardado : null;
+}
+
+function guardar(valor: EstadoConsentimientoCookies) {
+  if (valor) window.localStorage.setItem(CLAVE_STORAGE, valor);
+  else window.localStorage.removeItem(CLAVE_STORAGE);
+  window.dispatchEvent(new Event(EVENTO_CAMBIO));
+}
+
 export function ConsentimientoCookiesProvider({ children }: { children: ReactNode }) {
-  const [estado, setEstado] = useState<EstadoConsentimientoCookies>(null);
-  const [cargado, setCargado] = useState(false);
+  const estado = useSyncExternalStore(suscribir, leerGuardado, () => null);
+  const cargado = useSyncExternalStore(
+    suscribir,
+    () => true,
+    () => false,
+  );
 
-  useEffect(() => {
-    const guardado = window.localStorage.getItem(CLAVE_STORAGE);
-    if (guardado === "aceptado" || guardado === "rechazado") {
-      setEstado(guardado);
-    }
-    setCargado(true);
-  }, []);
-
-  const aceptar = useCallback(() => {
-    setEstado("aceptado");
-    window.localStorage.setItem(CLAVE_STORAGE, "aceptado");
-  }, []);
-
-  const rechazar = useCallback(() => {
-    setEstado("rechazado");
-    window.localStorage.setItem(CLAVE_STORAGE, "rechazado");
-  }, []);
-
-  const reabrirBanner = useCallback(() => {
-    setEstado(null);
-    window.localStorage.removeItem(CLAVE_STORAGE);
-  }, []);
+  const aceptar = useCallback(() => guardar("aceptado"), []);
+  const rechazar = useCallback(() => guardar("rechazado"), []);
+  const reabrirBanner = useCallback(() => guardar(null), []);
 
   return (
     <ConsentimientoCookiesContext.Provider

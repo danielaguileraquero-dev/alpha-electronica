@@ -132,7 +132,7 @@ export function Navbar({ rol }: { rol: Rol }) {
   );
 }
 
-// El middleware y las páginas protegidas mandan a /?login=1&next=…&error=…
+// El proxy y las páginas protegidas mandan a /?login=1&next=…&error=…
 // cuando hace falta iniciar sesión: aquí se abre el modal con esos datos.
 // Va en su propio componente, dentro de un Suspense, porque useSearchParams
 // lo exige.

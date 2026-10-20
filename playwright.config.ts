@@ -23,7 +23,7 @@ export default defineConfig({
   },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: {
-    command: `npx next dev --turbopack -p ${PUERTO}`,
+    command: `npx next dev -p ${PUERTO}`,
     url: `http://localhost:${PUERTO}`,
     reuseExistingServer: false,
     timeout: 180_000,

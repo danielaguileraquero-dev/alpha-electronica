@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function OrdenPortalPage({ params }: Props) {
   const { id } = await params;
 
-  // Segunda barrera además del middleware: solo servicios técnicos.
+  // Segunda barrera además del proxy: solo servicios técnicos.
   await requerirPerfil("cliente");
 
   const supabase = await createClient();

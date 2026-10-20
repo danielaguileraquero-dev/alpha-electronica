@@ -31,11 +31,15 @@ export function EditorPresupuesto({
   lineasIniciales: LineaBd[];
 }) {
   const router = useRouter();
+  // Ids provisionales de las líneas que se añaden en el navegador. El
+  // contador solo se usa en los eventos; la línea inicial lleva el 0.
   const contadorNuevas = useRef(0);
   const nuevaLinea = () => lineaVacia(`nueva-${++contadorNuevas.current}`);
 
   const [lineas, setLineas] = useState<LineaEditable[]>(() =>
-    lineasIniciales.length ? ordenarLineas(lineasIniciales).map(lineaDesdeBd) : [nuevaLinea()],
+    lineasIniciales.length
+      ? ordenarLineas(lineasIniciales).map(lineaDesdeBd)
+      : [lineaVacia("nueva-0")],
   );
   const [cambiosSinGuardar, setCambiosSinGuardar] = useState(false);
   const [guardando, setGuardando] = useState(false);

@@ -23,7 +23,7 @@ export async function obtenerPerfilActual() {
   return perfil;
 }
 
-// Para layouts y páginas protegidas. El middleware ya filtra por rol; esto
+// Para layouts y páginas protegidas. El proxy ya filtra por rol; esto
 // es una segunda comprobación por si algo se renderiza fuera de su alcance.
 export async function requerirPerfil(rolEsperado: Rol) {
   const supabase = await createClient();

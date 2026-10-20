@@ -1,7 +1,7 @@
 export const MENSAJE_ACCESO_DESACTIVADO =
   "Tu acceso está desactivado. Ponte en contacto con Alpha Electrónica.";
 
-// Motivos por los que el middleware cierra una sesión y manda a iniciar
+// Motivos por los que el proxy cierra una sesión y manda a iniciar
 // sesión de nuevo. Llegan al modal de login como `?error=<clave>`.
 export const MENSAJES_ERROR_ACCESO = {
   cuenta:
