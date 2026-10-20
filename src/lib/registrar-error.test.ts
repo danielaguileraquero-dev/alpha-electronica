@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import * as Sentry from "@sentry/nextjs";
 import { normalizarError, registrarError } from "./registrar-error";
 
 describe("normalizarError", () => {
@@ -57,5 +58,16 @@ describe("registrarError", () => {
 
     expect(() => registrarError("prueba", new Error("x"), circular)).not.toThrow();
     expect(JSON.parse(consola.mock.calls[0][0] as string).contexto).toBe("[no serializable]");
+  });
+
+  it("envía el error a Sentry con su origen y contexto", () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+
+    registrarError("ordenes.guardar", { message: "fallo", code: "P0001" }, { ordenId: "abc" });
+
+    expect(Sentry.captureException).toHaveBeenCalledWith(new Error("fallo"), {
+      tags: { origen: "ordenes.guardar" },
+      extra: { ordenId: "abc", codigo: "P0001", detalles: undefined, pista: undefined },
+    });
   });
 });

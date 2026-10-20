@@ -1,11 +1,12 @@
 // Registro centralizado de errores del servidor. Escribe una línea JSON por
-// error, que Vercel recoge en sus logs. Para enviar los errores a un servicio
-// externo (Sentry, por ejemplo) basta con cambiar esta función: las llamadas
-// no se tocan.
+// error en los logs y, si Sentry está activado (NEXT_PUBLIC_SENTRY_DSN), lo
+// envía también allí con su origen y contexto.
 //
 // Uso: antes de devolver un mensaje genérico ("No se pudo guardar…"), se
 // registra el error real con su contexto.
 //   registrarError("ordenes.guardarLineas", error, { presupuestoId });
+
+import * as Sentry from "@sentry/nextjs";
 
 export type ContextoError = Record<string, unknown>;
 
@@ -52,13 +53,26 @@ export function normalizarError(error: unknown): ErrorNormalizado {
 }
 
 export function registrarError(origen: string, error: unknown, contexto: ContextoError = {}) {
+  const normalizado = normalizarError(error);
   const entrada = {
     nivel: "error",
     origen,
     fecha: new Date().toISOString(),
-    ...normalizarError(error),
+    ...normalizado,
     contexto,
   };
+
+  // Los errores de Supabase no son Error: se convierten para que Sentry los
+  // agrupe por mensaje y no como "objeto capturado".
+  Sentry.captureException(error instanceof Error ? error : new Error(normalizado.mensaje), {
+    tags: { origen },
+    extra: {
+      ...contexto,
+      codigo: normalizado.codigo,
+      detalles: normalizado.detalles,
+      pista: normalizado.pista,
+    },
+  });
 
   let linea: string;
   try {

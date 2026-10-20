@@ -1,6 +1,19 @@
 "use client";
 
-export default function AdminError({ reset }: { reset: () => void }) {
+import * as Sentry from "@sentry/nextjs";
+import { useEffect } from "react";
+
+export default function AdminError({
+  error,
+  reset,
+}: {
+  error: Error & { digest?: string };
+  reset: () => void;
+}) {
+  useEffect(() => {
+    Sentry.captureException(error);
+  }, [error]);
+
   return (
     <div className="flex flex-col items-center gap-3 py-16 text-center">
       <h1 className="text-xl font-semibold text-slate-900">Algo ha ido mal</h1>

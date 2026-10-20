@@ -1,6 +1,19 @@
 "use client";
 
-export default function WebError({ reset }: { reset: () => void }) {
+import * as Sentry from "@sentry/nextjs";
+import { useEffect } from "react";
+
+export default function WebError({
+  error,
+  reset,
+}: {
+  error: Error & { digest?: string };
+  reset: () => void;
+}) {
+  useEffect(() => {
+    Sentry.captureException(error);
+  }, [error]);
+
   return (
     <div className="mx-auto flex w-[90%] max-w-[1600px] flex-col items-center gap-3 py-16 text-center">
       <h1 className="text-xl font-semibold text-neutral-900">Algo ha ido mal</h1>

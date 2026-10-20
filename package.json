@@ -14,6 +14,7 @@
     "dev:pruebas": "tsx scripts/dev-pruebas.ts"
   },
   "dependencies": {
+    "@sentry/nextjs": "^11.8.0",
     "@supabase/ssr": "^0.12.3",
     "@supabase/supabase-js": "^2.110.8",
     "lucide-react": "^1.27.0",

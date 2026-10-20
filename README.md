@@ -12,7 +12,7 @@ Próximos pasos:
 
 - **Avisos por email**: ya están programados (presupuesto enviado y aparato listo para recoger), pero desactivados hasta verificar el dominio del cliente en Resend. Para activarlos basta con definir `RESEND_API_KEY` y `EMAIL_REMITENTE` en el servidor y mencionar Resend en la política de privacidad.
 - **Consulta pública para particulares**: hoy las órdenes pertenecen solo a servicios técnicos; los particulares preguntan por WhatsApp. Falta definir cómo se registrarían sus reparaciones.
-- **Monitorización de errores** con Sentry: el registro de errores ya está centralizado en una sola función (`registrarError`), así que conectarlo no obliga a tocar el resto del código.
+- **Monitorización de errores con Sentry**: ya está integrada (errores del servidor, del navegador y todo lo que pasa por `registrarError`), pero desactivada hasta definir `NEXT_PUBLIC_SENTRY_DSN`. Al activarla hay que mencionar Sentry en la política de privacidad.
 
 ## Funcionalidades
 
@@ -71,6 +71,7 @@ Variables de entorno (ver [`.env.example`](.env.example)):
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Clave pública (respeta el RLS) |
 | `SUPABASE_SECRET_KEY` | Clave secreta, solo en servidor (alta de accesos) |
 | `RESEND_API_KEY`, `EMAIL_REMITENTE` | Opcionales: avisos por email |
+| `NEXT_PUBLIC_SENTRY_DSN` (y `SENTRY_ORG`, `SENTRY_PROJECT`, `SENTRY_AUTH_TOKEN` para los source maps) | Opcionales: monitorización de errores con Sentry |
 
 Otros comandos:
 
