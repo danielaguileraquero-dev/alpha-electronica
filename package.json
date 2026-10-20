@@ -9,7 +9,9 @@
     "lint": "eslint",
     "db:tipos": "supabase gen types typescript --project-id yysdekylurcxhadegujc --schema public > src/types/database.types.ts",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "demo:datos": "tsx scripts/datos-demo.ts",
+    "dev:pruebas": "tsx scripts/dev-pruebas.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.3",
@@ -31,6 +33,7 @@
     "eslint-config-next": "^16.4.2",
     "supabase": "^2.119.0",
     "tailwindcss": "^4",
+    "tsx": "^4.23.15",
     "typescript": "^5",
     "vitest": "^5.0.3"
   }
