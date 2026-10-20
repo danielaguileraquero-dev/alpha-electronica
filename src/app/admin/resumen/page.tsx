@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CabeceraPanel } from "@/components/admin/cabecera-panel";
 import { formatearEuros } from "@/lib/formato";
 import { nombreMes, totalesResumen, type FilaResumen } from "@/lib/ordenes/resumen";
 import { registrarError } from "@/lib/registrar-error";
@@ -38,12 +39,10 @@ export default async function ResumenPage() {
 
   return (
     <div className="flex flex-col gap-5">
-      <div>
-        <h1 className="text-xl font-semibold text-slate-900">Resumen</h1>
-        <p className="mt-0.5 text-sm text-slate-500">
-          Órdenes entradas, entregadas y total cobrado en los últimos {MESES} meses
-        </p>
-      </div>
+      <CabeceraPanel
+        titulo="Resumen"
+        descripcion={`Órdenes entradas, entregadas y total cobrado en los últimos ${MESES} meses`}
+      />
 
       {error ? (
         <p role="alert" className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">

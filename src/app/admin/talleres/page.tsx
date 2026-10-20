@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CabeceraPanel } from "@/components/admin/cabecera-panel";
 import { CLASES_BOTON_PRINCIPAL } from "@/components/ui/estilos-formulario";
 import { createClient } from "@/lib/supabase/server";
 
@@ -23,13 +24,16 @@ export default async function TalleresPage() {
   const lista = talleres ?? [];
 
   return (
-    <div>
-      <div className="mb-4 flex items-center justify-between">
-        <h1 className="text-xl font-semibold text-slate-900">Servicios técnicos</h1>
-        <Link href="/admin/talleres/nuevo" className={CLASES_BOTON_PRINCIPAL}>
-          Nuevo servicio técnico
-        </Link>
-      </div>
+    <div className="flex flex-col gap-5">
+      <CabeceraPanel
+        titulo="Servicios técnicos"
+        descripcion="Las empresas que os envían aparatos y sus accesos al portal"
+        acciones={
+          <Link href="/admin/talleres/nuevo" className={CLASES_BOTON_PRINCIPAL}>
+            Nuevo servicio técnico
+          </Link>
+        }
+      />
 
       {lista.length === 0 && (
         <div className="rounded-lg border border-dashed border-slate-300 p-8 text-center">

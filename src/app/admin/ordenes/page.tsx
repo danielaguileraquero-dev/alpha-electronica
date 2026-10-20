@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Download, Plus, X } from "lucide-react";
+import { CabeceraPanel } from "@/components/admin/cabecera-panel";
 import { ESTADOS_ORDEN, type EstadoOrden } from "@/lib/ordenes/estados";
 import {
   hrefSinEstado,
@@ -85,31 +86,29 @@ export default async function OrdenesPage({
 
   return (
     <div className="flex flex-col gap-5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h1 className="text-xl font-semibold text-slate-900">Órdenes</h1>
-          <p className="mt-0.5 text-sm text-slate-500">
-            Gestiona todas las reparaciones y consulta su estado
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          {/* Enlace normal (no <Link>): es una descarga, no una página. */}
-          <a
-            href={`/admin/ordenes/exportar${queryExportar ? `?${queryExportar}` : ""}`}
-            className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
-          >
-            <Download className="h-4 w-4" />
-            Exportar CSV
-          </a>
-          <Link
-            href="/admin/ordenes/nueva"
-            className="inline-flex items-center gap-2 rounded-md bg-brand-primary px-3 py-2 text-sm font-medium text-white hover:bg-brand-primary-hover"
-          >
-            <Plus className="h-4 w-4" />
-            Nueva orden
-          </Link>
-        </div>
-      </div>
+      <CabeceraPanel
+        titulo="Órdenes"
+        descripcion="Gestiona todas las reparaciones y consulta su estado"
+        acciones={
+          <>
+            {/* Enlace normal (no <Link>): es una descarga, no una página. */}
+            <a
+              href={`/admin/ordenes/exportar${queryExportar ? `?${queryExportar}` : ""}`}
+              className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+            >
+              <Download className="h-4 w-4" />
+              Exportar CSV
+            </a>
+            <Link
+              href="/admin/ordenes/nueva"
+              className="inline-flex items-center gap-2 rounded-md bg-brand-primary px-3 py-2 text-sm font-medium text-white hover:bg-brand-primary-hover"
+            >
+              <Plus className="h-4 w-4" />
+              Nueva orden
+            </Link>
+          </>
+        }
+      />
 
       <AvisoOrdenCreada
         numero={primero(sp.creado) || null}
@@ -159,7 +158,9 @@ export default async function OrdenesPage({
         <div className="rounded-lg border border-dashed border-slate-300 p-8 text-center">
           {hayFiltros ? (
             <>
-              <p className="text-sm text-slate-500">No hay órdenes que coincidan con estos filtros.</p>
+              <p className="text-sm text-slate-500">
+                No hay órdenes que coincidan con estos filtros.
+              </p>
               <Link
                 href="/admin/ordenes"
                 className="mt-3 inline-block text-sm font-medium text-slate-900 underline"
