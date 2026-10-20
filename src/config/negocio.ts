@@ -7,6 +7,9 @@ const consultaMapa = DIRECCION_BUSQUEDA.replaceAll(" ", "+");
 
 export const NEGOCIO = {
   nombre: "Alpha Electrónica",
+  // Datos del titular para el aviso legal y la política de privacidad.
+  titular: "Avelino Fernández Torres",
+  nif: "78570587B",
   url: "https://alphaelectronica.es",
   dominio: "alphaelectronica.es",
 
