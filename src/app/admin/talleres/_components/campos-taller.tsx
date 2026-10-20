@@ -4,8 +4,8 @@ import type { ValoresTaller } from "../actions";
 // Campos comunes del alta y la edición de un servicio técnico.
 export function CamposTaller({ valores }: { valores?: Partial<ValoresTaller> }) {
   return (
-    <>
-      <div className="flex flex-col gap-1">
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div className="flex flex-col gap-1 sm:col-span-2">
         <label htmlFor="nombre" className={CLASES_ETIQUETA}>
           Nombre *
         </label>
@@ -49,7 +49,7 @@ export function CamposTaller({ valores }: { valores?: Partial<ValoresTaller> }) 
         />
       </div>
 
-      <div className="flex flex-col gap-1">
+      <div className="flex flex-col gap-1 sm:col-span-2">
         <label htmlFor="direccion" className={CLASES_ETIQUETA}>
           Dirección
         </label>
@@ -61,6 +61,6 @@ export function CamposTaller({ valores }: { valores?: Partial<ValoresTaller> }) 
           className={CLASES_INPUT}
         />
       </div>
-    </>
+    </div>
   );
 }
