@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { AuthError, requerirAdmin } from "@/lib/auth/helpers";
+import { avisarServicioTecnico } from "@/lib/email/avisos-ordenes";
 import { aLineasRpc, type LineaParaGuardar } from "@/lib/ordenes/presupuesto";
 import { registrarError } from "@/lib/registrar-error";
 import { mensajeErrorRpc } from "@/lib/supabase/errores";
@@ -121,7 +122,7 @@ export async function guardarLineas(
 }
 
 // El presupuesto pasa a pendiente y la orden a "presupuestado", en la misma
-// transacción.
+// transacción. Después se avisa por email al servicio técnico.
 export async function enviarPresupuesto(
   presupuestoId: string,
   ordenId: string,
@@ -142,6 +143,8 @@ export async function enviarPresupuesto(
       }),
     };
   }
+
+  await avisarServicioTecnico(supabase, ordenId, "presupuesto");
 
   revalidarOrden(ordenId);
   return { error: null };

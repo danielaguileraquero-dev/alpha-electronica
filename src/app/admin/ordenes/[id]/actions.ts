@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { AuthError, requerirAdmin } from "@/lib/auth/helpers";
+import { avisarServicioTecnico } from "@/lib/email/avisos-ordenes";
 import { hoyEnCanarias } from "@/lib/formato";
 import { esEstadoOrden, type EstadoOrden } from "@/lib/ordenes/estados";
 import { registrarError } from "@/lib/registrar-error";
@@ -159,7 +160,7 @@ export async function cambiarEstado(
   const supabase = await createClient();
   const { data: actual, error: errorConsulta } = await supabase
     .from("ordenes")
-    .select("fecha_salida, monto_final")
+    .select("estado, fecha_salida, monto_final")
     .eq("id", ordenId)
     .single();
 
@@ -190,6 +191,11 @@ export async function cambiarEstado(
   if (error) {
     registrarError("ordenes.cambiarEstado", error, { ordenId, nuevoEstado });
     return { error: "No se pudo cambiar el estado.", avisos: [], enviado: nuevoEstado, respondidoEn };
+  }
+
+  // Al quedar listo para recoger, se avisa por email al servicio técnico.
+  if (nuevoEstado === "terminado" && actual?.estado !== "terminado") {
+    await avisarServicioTecnico(supabase, ordenId, "terminada");
   }
 
   revalidarOrden(ordenId);
