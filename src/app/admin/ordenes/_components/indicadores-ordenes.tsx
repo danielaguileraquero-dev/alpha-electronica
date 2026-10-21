@@ -1,19 +1,13 @@
 import Link from "next/link";
 import { ChevronRight, Clock, Package, Wrench } from "lucide-react";
-import type { EstadoOrden } from "@/lib/ordenes/estados";
+import { GRUPOS_ESTADOS } from "@/lib/ordenes/estados";
 import { mismoConjunto } from "@/lib/ordenes/listado";
 import { construirQuery } from "@/lib/url";
 
-export type ContadoresOrdenes = { pendientes: number; enTaller: number; listas: number };
+export type ContadoresOrdenes = Record<keyof typeof GRUPOS_ESTADOS, number>;
 
 // Accesos rápidos del listado: cada uno filtra por un grupo de estados y
 // cuenta sus órdenes (respetando el servicio técnico elegido, no el buscador).
-export const GRUPOS_INDICADORES = {
-  pendientes: ["presupuestado"],
-  enTaller: ["aceptado", "en_reparacion"],
-  listas: ["terminado", "devolucion"],
-} as const satisfies Record<keyof ContadoresOrdenes, readonly EstadoOrden[]>;
-
 // Cada indicador lleva el color de los estados que agrupa, el mismo de la
 // franja de las filas del listado.
 const INDICADORES = [
@@ -58,7 +52,7 @@ export function IndicadoresOrdenes({
   return (
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
       {INDICADORES.map(({ clave, etiqueta, detalle, icono: Icono, franja, colorIcono, activo }) => {
-        const estados = GRUPOS_INDICADORES[clave];
+        const estados = GRUPOS_ESTADOS[clave];
         const href = `/admin/ordenes?${construirQuery(tallerId ? { taller: tallerId } : {}, {
           estado: estados.join(","),
         })}`;

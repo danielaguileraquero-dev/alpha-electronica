@@ -1,4 +1,4 @@
-import { CLASES_TARJETA } from "@/components/admin/estilos-panel";
+import { CLASES_TARJETA } from "@/components/ui/estilos-tarjeta";
 import { GaleriaFotos } from "@/components/ordenes/galeria-fotos";
 import { BotonAccionConfirmada } from "@/components/ui/boton-accion-confirmada";
 import type { FotoOrden } from "@/lib/ordenes/fotos-servidor";

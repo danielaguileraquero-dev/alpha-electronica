@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { AyudaFormulario } from "@/components/admin/ayuda-formulario";
 import { CabeceraPanel } from "@/components/admin/cabecera-panel";
-import { CLASES_TARJETA } from "@/components/admin/estilos-panel";
+import { CLASES_TARJETA } from "@/components/ui/estilos-tarjeta";
 import { FormularioNuevoTaller } from "../_components/formulario-nuevo-taller";
 
 export const metadata: Metadata = { title: "Nuevo servicio técnico" };

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { CLASES_TARJETA, CLASES_TITULO_TARJETA } from "@/components/ui/estilos-tarjeta";
 import { formatearEuros, formatearFecha } from "@/lib/formato";
 
 export type DatosAparatoPortal = {
@@ -11,7 +12,11 @@ export type DatosAparatoPortal = {
   monto_final: number | null;
 };
 
-function Dato({ etiqueta, children, ancho = false }: {
+function Dato({
+  etiqueta,
+  children,
+  ancho = false,
+}: {
   etiqueta: string;
   children: ReactNode;
   ancho?: boolean;
@@ -26,8 +31,8 @@ function Dato({ etiqueta, children, ancho = false }: {
 
 export function DatosAparato({ orden }: { orden: DatosAparatoPortal }) {
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-4">
-      <h2 className="mb-3 text-sm font-semibold text-slate-900">Datos del aparato</h2>
+    <section className={CLASES_TARJETA}>
+      <h2 className={CLASES_TITULO_TARJETA}>Datos del aparato</h2>
       <dl className="grid grid-cols-1 gap-4 text-sm sm:grid-cols-2">
         <Dato etiqueta="Descripción">{orden.descripcion}</Dato>
         <Dato etiqueta="Número de serie">{orden.num_serie ?? "—"}</Dato>
@@ -45,6 +50,6 @@ export function DatosAparato({ orden }: { orden: DatosAparatoPortal }) {
           <Dato etiqueta="Importe cobrado">{formatearEuros(orden.monto_final)}</Dato>
         )}
       </dl>
-    </div>
+    </section>
   );
 }

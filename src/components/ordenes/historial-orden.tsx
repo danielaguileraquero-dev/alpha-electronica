@@ -10,10 +10,18 @@ export type EventoHistorial = {
 };
 
 // Línea de tiempo de los cambios de estado, del más reciente al más antiguo.
-// Cada punto lleva el color de su estado.
-export function HistorialOrden({ eventos }: { eventos: EventoHistorial[] }) {
+// Cada punto lleva el color de su estado. La usan la ficha del panel (con
+// autor) y la del portal (sin autor: quién cambió el estado es interno).
+export function HistorialOrden({
+  eventos,
+  separado = false,
+}: {
+  eventos: EventoHistorial[];
+  /** Con una línea encima, cuando va debajo de otro contenido en la misma tarjeta. */
+  separado?: boolean;
+}) {
   return (
-    <div className="mt-5 border-t border-slate-100 pt-4">
+    <div className={separado ? "mt-5 border-t border-slate-100 pt-4" : undefined}>
       <h3 className="mb-3 text-sm font-semibold text-slate-900">Historial</h3>
       {eventos.length === 0 ? (
         <p className="text-sm text-slate-500">Sin cambios de estado todavía.</p>

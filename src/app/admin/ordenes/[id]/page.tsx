@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Printer } from "lucide-react";
 import { CabeceraPanel } from "@/components/admin/cabecera-panel";
-import { CLASES_TARJETA, CLASES_TITULO_TARJETA } from "@/components/admin/estilos-panel";
+import { CLASES_TARJETA, CLASES_TITULO_TARJETA } from "@/components/ui/estilos-tarjeta";
+import { HistorialOrden } from "@/components/ordenes/historial-orden";
 import { InsigniaEstadoOrden } from "@/components/ordenes/insignia-estado";
 import { esReabrible } from "@/lib/ordenes/estados";
 import { obtenerFotosOrden } from "@/lib/ordenes/fotos-servidor";
@@ -14,7 +15,6 @@ import { FormularioAparato } from "./_components/formulario-aparato";
 import { FormularioEstado } from "./_components/formulario-estado";
 import { FormularioNotaInterna } from "./_components/formulario-nota-interna";
 import { GarantiaOrden, type OrdenAnterior } from "./_components/garantia-orden";
-import { HistorialOrden } from "./_components/historial-orden";
 import { PanelFotos } from "./_components/panel-fotos";
 import { PanelPrecintos } from "./_components/panel-precintos";
 import { PanelPresupuesto } from "./_components/panel-presupuesto";
@@ -147,7 +147,7 @@ export default async function OrdenPage({ params, searchParams }: Props) {
                 <BotonReabrirOrden ordenId={id} />
               </div>
             )}
-            <HistorialOrden eventos={historial} />
+            <HistorialOrden eventos={historial} separado />
           </section>
 
           <FormularioNotaInterna ordenId={id} notaInicial={nota?.nota ?? ""} />

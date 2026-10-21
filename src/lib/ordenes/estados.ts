@@ -110,3 +110,10 @@ export function esEstadoOrden(valor: string): valor is EstadoOrden {
 export function esReabrible(estado: EstadoOrden) {
   return ESTADOS_REABRIBLES.includes(estado);
 }
+
+// Grupos de estados que se cuentan aparte en el panel y en el portal.
+export const GRUPOS_ESTADOS = {
+  pendientes: ["presupuestado"],
+  enTaller: ["aceptado", "en_reparacion"],
+  listas: ["terminado", "devolucion"],
+} as const satisfies Record<string, readonly EstadoOrden[]>;

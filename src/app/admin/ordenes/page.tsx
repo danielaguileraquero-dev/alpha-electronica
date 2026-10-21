@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Download, Plus, X } from "lucide-react";
 import { CabeceraPanel } from "@/components/admin/cabecera-panel";
-import { ESTADOS_ORDEN, type EstadoOrden } from "@/lib/ordenes/estados";
+import { ESTADOS_ORDEN, GRUPOS_ESTADOS, type EstadoOrden } from "@/lib/ordenes/estados";
 import {
   hrefSinEstado,
   leerFiltros,
@@ -13,7 +13,7 @@ import { createClient } from "@/lib/supabase/server";
 import { primero, type ParametrosBusqueda } from "@/lib/url";
 import { AvisoOrdenCreada } from "./_components/aviso-orden-creada";
 import { FiltrosOrdenes } from "./_components/filtros-ordenes";
-import { GRUPOS_INDICADORES, IndicadoresOrdenes } from "./_components/indicadores-ordenes";
+import { IndicadoresOrdenes } from "./_components/indicadores-ordenes";
 import { PaginacionOrdenes } from "./_components/paginacion-ordenes";
 import { TablaOrdenes } from "./_components/tabla-ordenes";
 import { filtroBusquedaOrdenes } from "./busqueda";
@@ -46,9 +46,9 @@ export default async function OrdenesPage({
 
   const [{ data: talleres }, pendientes, enTaller, listas] = await Promise.all([
     supabase.from("talleres").select("id, nombre").order("nombre"),
-    contar(GRUPOS_INDICADORES.pendientes),
-    contar(GRUPOS_INDICADORES.enTaller),
-    contar(GRUPOS_INDICADORES.listas),
+    contar(GRUPOS_ESTADOS.pendientes),
+    contar(GRUPOS_ESTADOS.enTaller),
+    contar(GRUPOS_ESTADOS.listas),
   ]);
 
   let query = supabase

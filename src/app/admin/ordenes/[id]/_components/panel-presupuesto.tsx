@@ -1,4 +1,4 @@
-import { CLASES_TARJETA, CLASES_TITULO_TARJETA } from "@/components/admin/estilos-panel";
+import { CLASES_TARJETA, CLASES_TITULO_TARJETA } from "@/components/ui/estilos-tarjeta";
 import { InsigniaEstadoPresupuesto } from "@/components/ordenes/insignia-estado";
 import { ListaLineasPresupuesto } from "@/components/ordenes/lista-lineas-presupuesto";
 import { BotonAccionConfirmada } from "@/components/ui/boton-accion-confirmada";

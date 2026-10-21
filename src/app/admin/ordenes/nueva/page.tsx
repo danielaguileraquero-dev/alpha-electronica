@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { AyudaFormulario } from "@/components/admin/ayuda-formulario";
 import { CabeceraPanel } from "@/components/admin/cabecera-panel";
-import { CLASES_TARJETA } from "@/components/admin/estilos-panel";
+import { CLASES_TARJETA } from "@/components/ui/estilos-tarjeta";
 import { hoyEnCanarias } from "@/lib/formato";
 import { createClient } from "@/lib/supabase/server";
 import { FormularioNuevaOrden } from "../_components/formulario-nueva-orden";

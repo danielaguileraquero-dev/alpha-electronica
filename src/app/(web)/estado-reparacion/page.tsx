@@ -5,6 +5,7 @@ import { obtenerPerfilActual } from "@/lib/auth/helpers";
 import { rutaLogin } from "@/lib/auth/rutas";
 import { createClient } from "@/lib/supabase/server";
 import type { ParametrosBusqueda } from "@/lib/url";
+import { MarcoPortal } from "./_components/marco-portal";
 import { MisOrdenes } from "./_components/mis-ordenes";
 
 export const metadata: Metadata = {
@@ -27,9 +28,8 @@ export default async function EstadoReparacionPage({
 
   if (perfil.rol === "admin") {
     return (
-      <div className="mx-auto w-full max-w-5xl px-4 py-8">
+      <MarcoPortal antetitulo="Portal de servicios técnicos" titulo="Estado de tu reparación">
         <div className="flex flex-col gap-3">
-          <h1 className="text-xl font-semibold text-slate-900">Estado de tu reparación</h1>
           <p className="text-sm text-slate-600">
             Esta es el área de acceso para servicios técnicos. Como administrador, gestiona las
             reparaciones desde el panel.
@@ -41,7 +41,7 @@ export default async function EstadoReparacionPage({
             Ir al panel de administración
           </Link>
         </div>
-      </div>
+      </MarcoPortal>
     );
   }
 
@@ -50,9 +50,5 @@ export default async function EstadoReparacionPage({
     ? await supabase.from("talleres").select("nombre").eq("id", perfil.taller_id).single()
     : { data: null };
 
-  return (
-    <div className="mx-auto w-full max-w-5xl px-4 py-8">
-      <MisOrdenes tallerNombre={taller?.nombre ?? null} searchParams={await searchParams} />
-    </div>
-  );
+  return <MisOrdenes tallerNombre={taller?.nombre ?? null} searchParams={await searchParams} />;
 }
