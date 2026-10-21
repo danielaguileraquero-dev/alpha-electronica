@@ -198,13 +198,13 @@ const ORDENES_RECIENTES: OrdenDemo[] = [
   { taller: "atlantico", aparato: "ps5", estado: "presupuestado", entrada: 2, numSerie: "E01-3398120", refCliente: "EA-2209", nota: "Ya vino en primavera por lo mismo: revisar si entra en garantía." },
 ];
 
-// Histórico de entregadas repartido en los últimos meses, para el resumen
-// mensual.
+// Histórico de entregadas repartido en el último año, para que el resumen
+// mensual y su gráfico tengan los 12 meses con datos.
 const ROTACION_APARATOS: ClaveAparato[] = ["iphone", "ps5", "switch", "xbox", "tv", "portatil", "amplificador", "macbook"];
 const ROTACION_TALLERES: ClaveTaller[] = ["atlantico", "tecnosur", "atlantico", "norte", "digital"];
 
-const ORDENES_ENTREGADAS: OrdenDemo[] = Array.from({ length: 22 }, (_, i) => {
-  const entrada = 18 + i * 8;
+const ORDENES_ENTREGADAS: OrdenDemo[] = Array.from({ length: 34 }, (_, i) => {
+  const entrada = 18 + i * 10;
   return {
     taller: ROTACION_TALLERES[i % ROTACION_TALLERES.length],
     aparato: ROTACION_APARATOS[i % ROTACION_APARATOS.length],
@@ -414,6 +414,11 @@ async function main() {
       .update({ taller_id: idsTalleres.atlantico, nombre: "Electro Atlántico" })
       .eq("id", idsUsuarios.taller),
     "asociar el acceso de servicio técnico",
+  );
+  // En el historial de las fichas sale el nombre de quien hizo cada cambio.
+  comprobar(
+    await cliente.from("perfiles").update({ nombre: "Alpha Electrónica" }).eq("id", idsUsuarios.admin),
+    "nombrar el acceso de admin",
   );
 
   // Primero las más antiguas, para que los números de orden vayan en orden.
