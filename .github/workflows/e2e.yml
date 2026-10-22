@@ -2,9 +2,14 @@ name: Test e2e
 
 # Recorre el flujo de presupuesto con un navegador real contra el proyecto de
 # Supabase de PRUEBAS. Las claves salen de los secrets del repositorio.
+# Además de en cada push, se ejecuta dos veces por semana: el plan gratuito
+# de Supabase pausa los proyectos tras una semana sin uso, y así el de
+# pruebas siempre está despierto.
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "17 6 * * 1,4"
   workflow_dispatch:
 
 # El test crea datos: nunca dos ejecuciones a la vez sobre el mismo proyecto.

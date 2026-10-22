@@ -103,7 +103,7 @@ npm run test:e2e   # test de punta a punta (ver abajo)
 
 ### Test de punta a punta
 
-`npm run test:e2e` abre un navegador y recorre el flujo principal: el admin crea una orden y envía un presupuesto, y el servicio técnico lo acepta desde su portal. Crea datos reales, así que **se ejecuta contra un proyecto de Supabase solo de pruebas** (con `supabase/schema.sql` aplicado), con sus claves en `.env.test.local` (ver `e2e/entorno.ts`). Los usuarios de prueba se crean solos. El test se niega a arrancar si detecta las claves de producción. En GitHub Actions se ejecuta en cada push a `main` ([`e2e.yml`](.github/workflows/e2e.yml)), con esas mismas variables guardadas como _secrets_ del repositorio. En el plan gratuito, Supabase pausa los proyectos tras una semana sin uso: si el test no conecta, hay que reactivar el proyecto desde su panel.
+`npm run test:e2e` abre un navegador y recorre el flujo principal: el admin crea una orden y envía un presupuesto, y el servicio técnico lo acepta desde su portal. Crea datos reales, así que **se ejecuta contra un proyecto de Supabase solo de pruebas** (con `supabase/schema.sql` aplicado), con sus claves en `.env.test.local` (ver `e2e/entorno.ts`). Los usuarios de prueba se crean solos. El test se niega a arrancar si detecta las claves de producción. En GitHub Actions se ejecuta en cada push a `main` y dos veces por semana ([`e2e.yml`](.github/workflows/e2e.yml)), con esas mismas variables guardadas como _secrets_ del repositorio. Las ejecuciones programadas evitan que el plan gratuito de Supabase pause el proyecto de pruebas por falta de uso.
 
 ### Datos de ejemplo
 
@@ -148,3 +148,7 @@ Los componentes que solo usa una ruta viven en su carpeta `_components/`; los co
 
 - GitHub: [danielaguileraquero-dev](https://github.com/danielaguileraquero-dev)
 - LinkedIn: [danielaguileraquero](https://www.linkedin.com/in/danielaguileraquero/)
+
+## Licencia
+
+Código publicado con permiso del cliente para mostrar el trabajo. Todos los derechos reservados: no se permite reutilizarlo sin autorización.
