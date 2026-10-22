@@ -2,7 +2,26 @@
 
 Web y sistema de gestión de reparaciones para un taller de electrónica real de Santa Cruz de Tenerife: web pública, panel de administración para el taller y portal privado para los servicios técnicos que le envían aparatos.
 
-![CI](https://github.com/danielaguileraquerodev-ctrl/alpha-electronica/actions/workflows/ci.yml/badge.svg) ![Test e2e](https://github.com/danielaguileraquerodev-ctrl/alpha-electronica/actions/workflows/e2e.yml/badge.svg)
+![CI](https://github.com/danielaguileraquero-dev/alpha-electronica/actions/workflows/ci.yml/badge.svg) ![Test e2e](https://github.com/danielaguileraquero-dev/alpha-electronica/actions/workflows/e2e.yml/badge.svg)
+
+![Listado de órdenes del panel del taller](docs/capturas/panel-ordenes.webp)
+
+<table>
+  <tr>
+    <td><img src="docs/capturas/ficha-orden.webp" alt="Ficha de una orden con el aviso de garantía y el historial"><br><sub>Ficha de la orden: aviso de garantía, datos, estado e historial</sub></td>
+    <td><img src="docs/capturas/resumen.webp" alt="Resumen mensual con gráfico de cobrado"><br><sub>Resumen mensual con el cobrado de los últimos 12 meses</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/capturas/portal.webp" alt="Portal del servicio técnico con sus órdenes"><br><sub>Portal del servicio técnico: lo pendiente y sus órdenes</sub></td>
+    <td><img src="docs/capturas/portal-ficha.webp" alt="Presupuesto pendiente de respuesta en el portal"><br><sub>Respuesta a un presupuesto desde el portal</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/capturas/inicio.webp" alt="Página de inicio de la web pública"><br><sub>Web pública</sub></td>
+    <td align="center"><img src="docs/capturas/movil.webp" alt="Página de inicio en el móvil" width="220"><br><sub>La web en el móvil</sub></td>
+  </tr>
+</table>
+
+<sub>Las capturas usan datos de ejemplo inventados (`npm run demo:datos`), no datos reales del taller.</sub>
 
 ## Estado
 
@@ -11,7 +30,6 @@ Web y sistema de gestión de reparaciones para un taller de electrónica real de
 Próximos pasos:
 
 - **Avisos por email**: ya están programados (presupuesto enviado y aparato listo para recoger), pero desactivados hasta verificar el dominio del cliente en Resend. Para activarlos basta con definir `RESEND_API_KEY` y `EMAIL_REMITENTE` en el servidor y mencionar Resend en la política de privacidad.
-- **Consulta pública para particulares**: hoy las órdenes pertenecen solo a servicios técnicos; los particulares preguntan por WhatsApp. Falta definir cómo se registrarían sus reparaciones.
 - **Monitorización de errores con Sentry**: ya está integrada (errores del servidor, del navegador y todo lo que pasa por `registrarError`), pero desactivada hasta definir `NEXT_PUBLIC_SENTRY_DSN`. Al activarla hay que mencionar Sentry en la política de privacidad.
 
 ## Funcionalidades
@@ -110,12 +128,14 @@ src/
 supabase/               esquema completo y migraciones
 e2e/                    test de punta a punta con Playwright
 scripts/                datos de ejemplo para el proyecto de pruebas
+docs/capturas/          capturas de este README
 ```
 
 Los componentes que solo usa una ruta viven en su carpeta `_components/`; los compartidos, en `src/components/`. Los tests van junto al archivo que prueban (`x.test.ts`).
 
 ## Decisiones técnicas
 
+- **Solo para servicios técnicos, a petición del cliente.** El portal es para las empresas que envían aparatos al taller; los particulares siguen preguntando por WhatsApp. Se planteó una consulta pública para ellos y el cliente prefirió no tenerla.
 - **Seguridad en dos capas.** Cada tabla tiene políticas RLS en PostgreSQL (un servicio técnico solo ve sus órdenes y nunca la nota interna ni los presupuestos en borrador), y además cada Server Action comprueba la sesión y el rol antes de hacer nada, como si el RLS no existiera.
 - **Operaciones atómicas en la base de datos.** Enviar, retirar o responder un presupuesto y reabrir una orden tocan varias tablas a la vez, así que son funciones de PostgreSQL que se aplican enteras o no se aplican. Antes eran varias llamadas seguidas desde Next.js que podían quedarse a medias.
 - **Tipos generados y validación en el servidor.** Los tipos de TypeScript salen de la propia base de datos (`npm run db:tipos`) y todo lo que envía el usuario pasa por un esquema de Zod. Los errores técnicos se registran en un único sitio y al usuario se le enseña un mensaje claro.
@@ -124,4 +144,7 @@ Los componentes que solo usa una ruta viven en su carpeta `_components/`; los co
 
 ## Autor
 
-**Daniel Aguilera Quero** · [GitHub](https://github.com/danielaguileraquerodev-ctrl)
+**Daniel Aguilera Quero**
+
+- GitHub: [danielaguileraquero-dev](https://github.com/danielaguileraquero-dev)
+- LinkedIn: [danielaguileraquero](https://www.linkedin.com/in/danielaguileraquero/)
