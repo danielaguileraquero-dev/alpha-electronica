@@ -113,10 +113,17 @@ export function Footer() {
             © {anioActual} {NEGOCIO.nombre}. Todos los derechos reservados.
           </p>
 
-          <div className="flex items-center gap-2 sm:justify-self-center">
+          <a
+            href="https://danielaguileraquero.dev"
+            target="_blank"
+            rel="noopener"
+            className="group flex items-center gap-2 sm:justify-self-center"
+          >
             <Image src={logoDesarrollador} alt="Logo de Daniel Aguilera" className="h-8 w-8" />
-            <span className="text-xs text-neutral-500">Desarrollado por Daniel Aguilera</span>
-          </div>
+            <span className="text-xs text-neutral-500 transition-colors group-hover:text-white group-hover:underline">
+              Desarrollado por Daniel Aguilera
+            </span>
+          </a>
 
           <ul className="flex flex-wrap items-center justify-center gap-4 sm:justify-self-end">
             {ENLACES_LEGALES.map((enlace) => (
