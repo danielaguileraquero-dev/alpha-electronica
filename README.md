@@ -119,6 +119,8 @@ La web se ejecuta en un servidor Ubuntu propio de OVHcloud (Public Cloud, en Fra
 
 Para publicar una versión nueva basta con hacer push a `main` y ejecutar en el servidor [`scripts/desplegar.sh`](scripts/desplegar.sh), que descarga los cambios, instala, compila y reinicia la web.
 
+El proyecto de Supabase está en el plan gratuito, que se pausa tras una semana sin actividad. Para que no ocurra en vacaciones, una tarea programada (`cron`) del servidor ejecuta cada tres días [`scripts/mantener-supabase.sh`](scripts/mantener-supabase.sh), que hace una consulta mínima a la base de datos.
+
 ## Estructura
 
 ```
