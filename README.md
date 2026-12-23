@@ -25,12 +25,10 @@ Web y sistema de gestión de reparaciones para un taller de electrónica real de
 
 ## Estado
 
-**Terminada y funcionando en local**, pendiente de publicar en el hosting y el dominio del cliente.
+**Publicada en [alphaelectronica.es](https://alphaelectronica.es)** desde diciembre de 2026 y en uso diario por el taller.
 
-Próximos pasos:
-
-- **Avisos por email**: ya están programados (presupuesto enviado y aparato listo para recoger), pero desactivados hasta verificar el dominio del cliente en Resend. Para activarlos basta con definir `RESEND_API_KEY` y `EMAIL_REMITENTE` en el servidor y mencionar Resend en la política de privacidad.
-- **Monitorización de errores con Sentry**: ya está integrada (errores del servidor, del navegador y todo lo que pasa por `registrarError`), pero desactivada hasta definir `NEXT_PUBLIC_SENTRY_DSN`. Al activarla hay que mencionar Sentry en la política de privacidad.
+- **Avisos por email** con Resend (presupuesto enviado y aparato listo para recoger), con el dominio del cliente verificado.
+- **Monitorización de errores** con Sentry (servidor, navegador y todo lo que pasa por `registrarError`), sin datos personales.
 
 ## Funcionalidades
 
@@ -109,6 +107,18 @@ npm run test:e2e   # test de punta a punta (ver abajo)
 
 `npm run demo:datos` llena ese mismo proyecto de pruebas con servicios técnicos y órdenes inventados (en todos los estados, con presupuestos, historial y precintos), y `npm run dev:pruebas` arranca la web contra él en `http://localhost:3100`. Así se puede enseñar la aplicación, y hacer capturas, sin datos reales.
 
+## Despliegue
+
+La web se ejecuta en un servidor Ubuntu propio de OVHcloud (Public Cloud, en Francia), sin plataformas gestionadas:
+
+- **Node.js 22** con `next start`, mantenido en marcha por **PM2** (se reinicia solo si se cae o si se reinicia el servidor).
+- **Nginx** delante, como proxy inverso hacia el puerto 3000.
+- **HTTPS** con Let's Encrypt (Certbot), con renovación automática.
+- **Cortafuegos** (`ufw`) con solo SSH, HTTP y HTTPS abiertos; acceso SSH solo con clave.
+- El dominio y el correo del cliente siguen en su alojamiento de OVHcloud: solo se apuntaron los registros `A` al servidor.
+
+Para publicar una versión nueva basta con hacer push a `main` y ejecutar en el servidor [`scripts/desplegar.sh`](scripts/desplegar.sh), que descarga los cambios, instala, compila y reinicia la web.
+
 ## Estructura
 
 ```
@@ -147,6 +157,7 @@ Los componentes que solo usa una ruta viven en su carpeta `_components/`; los co
 **Daniel Aguilera Quero**
 
 - GitHub: [danielaguileraquero-dev](https://github.com/danielaguileraquero-dev)
+- Web: [danielaguileraquero.dev](https://danielaguileraquero.dev)
 - LinkedIn: [danielaguileraquero](https://www.linkedin.com/in/danielaguileraquero/)
 
 ## Licencia

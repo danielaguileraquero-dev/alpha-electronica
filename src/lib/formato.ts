@@ -1,5 +1,5 @@
 // El taller está en Tenerife: fechas y horas siempre en hora canaria,
-// independientemente de dónde se ejecute el servidor (Vercel usa UTC).
+// independientemente de dónde se ejecute el servidor (suelen trabajar en UTC).
 export const ZONA_HORARIA = "Atlantic/Canary";
 
 const formatoFechaISO = new Intl.DateTimeFormat("en-CA", {

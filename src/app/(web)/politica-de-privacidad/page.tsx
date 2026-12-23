@@ -15,7 +15,7 @@ export default function PoliticaDePrivacidadPage() {
   return (
     <PaginaLegal
       titulo="Política de Privacidad"
-      fechaActualizacion="24 de agosto de 2026"
+      fechaActualizacion="23 de diciembre de 2026"
     >
       <p>
         En Alpha Electrónica tratamos los datos personales con el máximo
@@ -76,7 +76,20 @@ export default function PoliticaDePrivacidadPage() {
       </p>
       <ul>
         <li>Alojamiento de la base de datos del portal (Supabase).</li>
-        <li>Alojamiento y despliegue del sitio web (Vercel).</li>
+        <li>
+          Alojamiento del sitio web en un servidor de OVHcloud situado en la
+          Unión Europea (Francia).
+        </li>
+        <li>
+          Envío de los avisos por correo electrónico a los servicios técnicos,
+          como el aviso de presupuesto enviado o de aparato listo para recoger
+          (Resend).
+        </li>
+        <li>
+          Registro de los errores técnicos de la web para poder corregirlos
+          (Sentry). Solo se envía información técnica del fallo, sin datos
+          personales de los usuarios del portal.
+        </li>
         <li>
           Servicios de mapas integrados (Google Maps), que pueden tratar
           datos de navegación al visualizar el mapa.
