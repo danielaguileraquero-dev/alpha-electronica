@@ -28,12 +28,9 @@ export const NEGOCIO = {
 
   horario: {
     dias: "Lunes a Viernes",
-    horas: "9:00 – 13:30 / 16:00 – 19:00",
+    horas: "9:00 – 14:00",
     // Para los datos estructurados (schema.org), de lunes a viernes.
-    tramos: [
-      { abre: "09:00", cierra: "13:30" },
-      { abre: "16:00", cierra: "19:00" },
-    ],
+    tramos: [{ abre: "09:00", cierra: "14:00" }],
   },
 
   redes: {

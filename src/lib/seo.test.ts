@@ -26,8 +26,7 @@ describe("datosEstructuradosNegocio", () => {
     expect(datos.telephone).toBe("+34657165552");
     expect(datos.address.postalCode).toBe("38107");
     expect(datos.openingHoursSpecification.map((t) => [t.opens, t.closes])).toEqual([
-      ["09:00", "13:30"],
-      ["16:00", "19:00"],
+      ["09:00", "14:00"],
     ]);
   });
 });

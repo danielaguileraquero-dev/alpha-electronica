@@ -32,6 +32,6 @@ describe("DIRECCION y horario", () => {
   });
 
   it("compone el horario en dos líneas", () => {
-    expect(HORARIO_EN_DOS_LINEAS).toBe("Lunes a Viernes\n9:00 – 13:30 / 16:00 – 19:00");
+    expect(HORARIO_EN_DOS_LINEAS).toBe("Lunes a Viernes\n9:00 – 14:00");
   });
 });
